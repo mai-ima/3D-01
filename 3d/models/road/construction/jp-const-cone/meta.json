@@ -1,8 +1,8 @@
 {
  "id": "jp-const-cone",
  "name": "三角コーン(カラーコーン)",
- "desc": "赤橙色の樹脂のコーンに、白い反射帯が付く。底は四角い土台。コーンバーは、2つのコーンの間に渡す黄黒の縞の棒で、付け外しできる。",
- "dims": "高さ 約0.7m・底面 約0.36m角(代表値)",
+ "desc": "赤橙色の樹脂のコーンに、白い反射帯が付く。底は四角い土台で、縦のリブと先端のつばがある。コーンバーは、2つのコーンの間に渡す黄黒の縞の棒で、付け外しできる(つけると2つ目のコーンも現れる)。",
+ "dims": "高さ 約0.72m・底面 約0.36m角・コーンバー 長さ約1.5m・φ約36mm(代表値)",
  "focus": [
   0,
   0.4,
@@ -50,14 +50,14 @@
   "construction"
  ],
  "lamps": [],
- "tris": 3580,
+ "tris": 19952,
  "size": [
-  1.58,
-  0.71,
+  1.86,
+  0.72,
   0.36
  ],
  "dir": "road/construction/jp-const-cone",
  "file": "road/construction/jp-const-cone/model.glb",
  "thumb": "road/construction/jp-const-cone/thumb.jpg",
- "bytes": 147120
+ "bytes": 322488
 }

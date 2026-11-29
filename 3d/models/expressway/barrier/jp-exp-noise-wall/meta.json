@@ -54,14 +54,14 @@
   "barrier"
  ],
  "lamps": [],
- "tris": 9408,
+ "tris": 9336,
  "size": [
   0.61,
-  3.27,
+  3.19,
   10.4
  ],
  "dir": "expressway/barrier/jp-exp-noise-wall",
  "file": "expressway/barrier/jp-exp-noise-wall/model.glb",
  "thumb": "expressway/barrier/jp-exp-noise-wall/thumb.jpg",
- "bytes": 91932
+ "bytes": 91036
 }
