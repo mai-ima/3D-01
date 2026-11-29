@@ -5,10 +5,15 @@ export const FONT='"Noto Sans JP","Noto Sans CJK JP","WenQuanYi Zen Hei",sans-se
 export const deg=THREE.MathUtils.degToRad;
 
 /* ---------- 材質 ---------- */
+/** 再帰反射シートの微細プリズム(正三角形格子の凹凸)の法線マップ。ぎらつきの質感を出す */
+const prismNormal=(()=>{const N=128,h=new Float32Array(N*N),k=2*Math.PI/32;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0;for(const a of[0,Math.PI/3,2*Math.PI/3])v+=Math.cos(k*(x*Math.cos(a)+y*Math.sin(a)));h[y*N+x]=.5+v/6;}
+  const t=tex(heightToNormal(h,N,2.4),{rep:[10,10],srgb:false});return t;})();
+const reflM=(color,emissive,ei)=>new THREE.MeshStandardMaterial({color,roughness:.38,metalness:.05,emissive,emissiveIntensity:ei,normalMap:prismNormal,normalScale:new THREE.Vector2(.35,.35)});
 export const RM={
   zinc:new THREE.MeshStandardMaterial({color:0xb4b9bb,roughness:.5,metalness:.75}),            // 溶融亜鉛めっき
   zincDull:new THREE.MeshStandardMaterial({color:0x9ea3a5,roughness:.68,metalness:.6}),
-  alu:new THREE.MeshStandardMaterial({color:0xaeb3b5,roughness:.45,metalness:.7}),             // 標識板の裏・縁
+  alu:new THREE.MeshStandardMaterial({color:0xc6cacc,roughness:.5,metalness:.25}),             // 標識板の裏・縁
   white:new THREE.MeshPhysicalMaterial({color:0xeeeeea,roughness:.5,clearcoat:.3}),
   black:new THREE.MeshStandardMaterial({color:0x14171a,roughness:.62}),
   orange:new THREE.MeshPhysicalMaterial({color:0xe5700f,roughness:.45,clearcoat:.35}),
@@ -16,13 +21,13 @@ export const RM={
   red:new THREE.MeshPhysicalMaterial({color:0xc3161c,roughness:.45,clearcoat:.3}),
   rubber:new THREE.MeshStandardMaterial({color:0x17191b,roughness:.92}),
   stainless:new THREE.MeshStandardMaterial({color:0xd9dcde,roughness:.26,metalness:1}),
-  reflWhite:new THREE.MeshStandardMaterial({color:0xf4f4ee,roughness:.3,metalness:.1,emissive:0x303028,emissiveIntensity:.5}),
-  reflOrange:new THREE.MeshStandardMaterial({color:0xf08a10,roughness:.3,metalness:.1,emissive:0x4a2a00,emissiveIntensity:.6}),
-  reflRed:new THREE.MeshStandardMaterial({color:0xd12a20,roughness:.3,metalness:.1,emissive:0x400a05,emissiveIntensity:.6}),
+  reflWhite:reflM(0xf4f4ee,0x303028,.5),
+  reflOrange:reflM(0xf08a10,0x4a2a00,.6),
+  reflRed:reflM(0xd12a20,0x400a05,.6),
 };
 /** 反射シートの貼られた標識面 */
 // 反射シートの面。つやを強くしすぎると、空の映り込みで白い膜がかかり、白と緑の差が弱く見える
-export const faceMat=map=>new THREE.MeshPhysicalMaterial({map,roughness:.55,clearcoat:.12,clearcoatRoughness:.4,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});   // 板の本体の前面と近いので、重なって乱れないよう手前に寄せる
+export const faceMat=map=>new THREE.MeshStandardMaterial({map,roughness:.5,metalness:0,normalMap:prismNormal,normalScale:new THREE.Vector2(.25,.25),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});   // 板の本体の前面と近いので、重なって乱れないよう手前に寄せる
 /** 洗い出し・コンクリート系の材質 */
 /** 高さ(0〜1)の格子から、法線マップ(canvas)を作る。strength=凹凸の強さ */
 function heightToNormal(h,n,strength){const c=cv(n,n),g=c.getContext('2d'),im=g.createImageData(n,n),d=im.data;

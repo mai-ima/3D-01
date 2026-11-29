@@ -9,13 +9,13 @@ function mirror(parent,x,y,rot,R=.3){const g=new THREE.Group();g.position.set(x,
   return g;}
 export default {id:'jp-facility-curve-mirror',name:'カーブミラー(丸形・2面)',
   desc:'見通しの悪い交差点に立つ、凸面の道路反射鏡。橙色の柱に丸い鏡を1面または2面取り付ける。鏡の縁も橙色。',
-  dims:'鏡 φ600mm(φ800・φ1000もある) / 柱 鋼管φ76.3 / 鏡の中心高 約3.3m(代表値)',focus:[0,3.3,0],view:[1.8,.1,5],
+  dims:'鏡 φ600mm(φ800・φ1000もある) / 柱 鋼管φ76.3 / 鏡の中心高 約2.85m(下端が路面から約2.5m)',focus:[0,2.85,0],view:[1.8,.1,5],
   options:[optChoice('mirrors','鏡の数',[['2','2面'],['1','1面']],'2')],
-  build(){const root=new THREE.Group();const H=3.7;
+  build(){const root=new THREE.Group();const H=3.4;
     add(root,new THREE.CylinderGeometry(.0381,.0381,H,40),RM.orange,0,H/2,0);add(root,new THREE.SphereGeometry(.0385,24,10,0,Math.PI*2,0,Math.PI/2),RM.orange,0,H,0);add(root,new THREE.CylinderGeometry(.075,.075,.014,32),RM.zincDull,0,.007,0);
     for(const y of[1.5,1.62]){const t=add(root,new THREE.TorusGeometry(.043,.007,10,32),RM.zinc,0,y,0);t.rotation.x=Math.PI/2;}
     const tag=add(root,roundBox(.08,.16,.025,.01,.003),new THREE.MeshStandardMaterial({color:0x7a3a1a,roughness:.6}),0,2.2,.055);
     const two=opt(root,'mirrors','2'),one=opt(root,'mirrors','1');
     for(const [o,list] of[[two,[[-.42,deg(-12)],[.42,deg(12)]]],[one,[[0,0]]]]){
-      for(const [x,rot] of list){const arm=new THREE.Group();o.add(arm);arm.position.set(0,3.3,0);bar(arm,[0,.0,0],[x*.7,0,.05],.016,RM.zinc);bar(arm,[0,-.18,0],[x*.7,-.02,.05],.014,RM.zinc);mirror(arm,x,0,rot);}}
+      for(const [x,rot] of list){const arm=new THREE.Group();o.add(arm);arm.position.set(0,2.85,0);bar(arm,[0,.0,0],[x*.7,0,.05],.016,RM.zinc);bar(arm,[0,-.18,0],[x*.7,-.02,.05],.014,RM.zinc);mirror(arm,x,0,rot);}}
     return {root,lamps:{}};}};
