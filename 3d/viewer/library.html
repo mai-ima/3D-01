@@ -71,14 +71,14 @@
 </style>
 <div id="app" data-view="grid">
   <header class="hdr"><div class="mk"></div><h1 id="vtitle">__H1__</h1>
-    <label class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="モデルを検索" aria-label="モデルを検索"></label>
+    <label class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="モデルを検索" aria-label="モデルを検索"><button id="srchClear" type="button" aria-label="入力を消す" hidden>×</button></label>
     <span class="sp"></span>
     <div class="qs"><span>画質</span><div class="seg" id="qSeg"><button data-q="low">低</button><button data-q="high">高</button></div></div></header>
   <section id="gallery">
     <aside id="tree" aria-label="カテゴリ"></aside>
     <div id="gmain">
       <div id="gtools"><button id="treeBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg>カテゴリ</button><h2 id="gtitle">すべてのモデル</h2><span class="cnt" id="gcount"></span><span class="sp"></span>
-        <div class="seg2" id="sortSeg" style="min-width:210px"><button data-s="cat" class="on">分類順</button><button data-s="name">名前順</button><button data-s="tris">重い順</button></div></div>
+        <div class="seg2" id="sortSeg" style="min-width:210px"><button data-s="cat" class="on">分類順</button><button data-s="name">名前順</button><button data-s="tris">三角形が多い順</button></div></div>
       <div id="grid"></div>
     </div>
   </section>

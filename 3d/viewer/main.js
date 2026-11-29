@@ -24,7 +24,7 @@ let quality=_sg('quality')||(((navigator.hardwareConcurrency||4)<6&&matchMedia('
 const Q=()=>QUAL[quality];
 /* ---------- renderer ---------- */
 const canvas=$('gl'),stage=$('stage');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
 const COARSE=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700;   // スマホ・タブレット: 描画負荷を下げる
 renderer.setPixelRatio(Math.min(devicePixelRatio,Q().dpr));renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;   // 影は、モデル・オプション・環境・動く部品が変わったときだけ描き直す(毎フレーム描くと、AO の複数回描画で何倍にも重くなる)
 let shadowFrames=8;const markShadow=(n=8)=>{shadowFrames=Math.max(shadowFrames,n);};renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -32,17 +32,18 @@ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.05,
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.07;controls.minDistance=.35;controls.maxDistance=60;controls.maxPolarAngle=Math.PI/2-.01;controls.autoRotateSpeed=1.4;
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:Q().samples}));
 const rpass=new RenderPass(scene,camera);composer.addPass(rpass);
-const gtao=new GTAOPass(scene,camera,256,256);gtao.output=GTAOPass.OUTPUT[q.get('aoout')||'Default']||GTAOPass.OUTPUT.Default;gtao.updateGtaoMaterial({radius:.9,distanceExponent:1.2,thickness:2.5,scale:2.2,samples:16,distanceFallOff:1,screenSpaceRadius:false});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:12});
+const AOENG=q.get('aoeng')||'n8';
+let gtao=null;   // three 標準の GTAO は、?aoeng=gtao のときだけ作る(使わないのに全画面のバッファを確保しない)
+if(AOENG==='gtao'){gtao=new GTAOPass(scene,camera,256,256);gtao.output=GTAOPass.OUTPUT[q.get('aoout')||'Default']||GTAOPass.OUTPUT.Default;gtao.updateGtaoMaterial({radius:.9,distanceExponent:1.2,thickness:2.5,scale:2.2,samples:16,distanceFallOff:1,screenSpaceRadius:false});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:12});
 // AO の下準備(法線・深度の描画)に、背景テクスチャと寸法表示の板・線が混ざると、画面に黒い四角が出る。AO の計算中だけ外す
 {const _r=gtao.render.bind(gtao);gtao.render=function(...a){const bg=scene.background,dg=typeof dimGroup!=='undefined'?dimGroup:null,hid=[];scene.background=null;if(dg)dg.visible=false;scene.traverse(o=>{if((o.isSprite||o.isLine||o.isPoints)&&o.visible){o.visible=false;hid.push(o);}});try{_r(...a);}finally{scene.background=bg;if(dg)dg.visible=true;for(const o of hid)o.visible=true;}};}
-composer.addPass(gtao);
-const AOENG=q.get('aoeng')||'n8';
+composer.addPass(gtao);}
 const n8=new N8AOPass(scene,camera,256,256);Object.assign(n8.configuration,{aoRadius:.9,distanceFalloff:.5,intensity:2.4,aoSamples:16,denoiseSamples:8,denoiseRadius:10,halfRes:false,screenSpaceRadius:false,gammaCorrection:false});   // 透過物の検出は自動(常に有効にすると、毎フレーム余分にシーンを描く)
 composer.addPass(n8);
 /** AO の切り替え。N8AO は景色の描画も自分で行うので、そのとき通常の描画パスは止める */
 let aoOn=null;
 function setAO(on){smaa.enabled=true;const useN=AOENG==='n8';if(aoOn!==!!on){aoOn=!!on;const sm=on?0:Q().samples;for(const rt of[composer.renderTarget1,composer.renderTarget2]){if(rt.samples!==sm){rt.samples=sm;rt.dispose();}}}   // AO の描画は多重標本化(MSAA)が効かないので、AO 有効時はその分のメモリを使わない
-  rpass.enabled=!(on&&useN);n8.enabled=!!(on&&useN);gtao.enabled=!!(on&&!useN);}                                         // 接触の陰影(アンビエントオクルージョン): 接合部・地面との接地・くぼみに自然な影を出す
+  rpass.enabled=!(on&&useN);n8.enabled=!!(on&&useN);if(gtao)gtao.enabled=!!(on&&!useN);}                                         // 接触の陰影(アンビエントオクルージョン): 接合部・地面との接地・くぼみに自然な影を出す
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.25,.55,1.3);composer.addPass(bloom);composer.addPass(new OutputPass());
 const smaa=new SMAAPass(256,256);composer.addPass(smaa);   // 輪郭のギザギザを抑える(画質「高」のみ。AO の描画は多重標本化(MSAA)が効かないため)
 const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(Q().shadow,Q().shadow);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-7,near:1,far:140});sun.shadow.bias=-.0003;sun.shadow.normalBias=.02;sun.shadow.radius=3;
@@ -118,7 +119,7 @@ function renderGrid(){const l=libList(),g=$('grid');g.innerHTML='';$('gtitle').t
 function showView(v){view=v;$('app').dataset.view=v;if(v==='grid'){try{history.replaceState(null,'',location.pathname+location.search);}catch{}controls.autoRotate=false;spin=false;toggleOn('tSpin',false);}}
 async function openModel(id){try{if(LIB&&view==='grid')history.pushState({d:1},'','#'+id);}catch{}showView('detail');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));resize();await select(id,true);setTab('info');}
 function buildLibrary(){renderTree();renderGrid();
-  $('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderGrid();});
+  $('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();$('srchClear').hidden=!e.target.value;renderGrid();});$('srchClear').addEventListener('click',()=>{const i=$('search');i.value='';query='';$('srchClear').hidden=true;renderGrid();i.focus();});   // 検索欄の「×」(iPhone では標準の×を消しているので自前で付ける)
   document.querySelectorAll('#sortSeg button').forEach(b=>b.addEventListener('click',()=>{sortBy=b.dataset.s;document.querySelectorAll('#sortSeg button').forEach(x=>x.classList.toggle('on',x===b));renderGrid();}));
   $('back').addEventListener('click',()=>{if(history.state&&history.state.d){history.back();}else showView('grid');});addEventListener('popstate',()=>{if(LIB&&view==='detail'&&!(history.state&&history.state.d))showView('grid');});$('treeBtn').addEventListener('click',e=>{e.stopPropagation();$('app').classList.toggle('tree-open');});document.addEventListener('click',e=>{const a=$('app');if(a.classList.contains('tree-open')&&!e.target.closest('#tree'))a.classList.remove('tree-open');});}
 const lampHex=key=>{const l=(entry.lamps||[]).find(x=>x.key===key);return l?l.color:'#666';};
@@ -136,12 +137,16 @@ function buildOptions(){const box=$('opts');box.innerHTML='';const ops=entry.opt
 function setMode(m){if(!entry.states||!entry.states.length)return;if(m==='night'&&!entry.night)return;mode=m;if(m==='night')sig.setState(entry.night);uiSig='';}
 
 /* ---------- track (線路) ---------- */
-async function getTrackModel(id){const e=ALL.find(x=>x.id===id);if(!e)return null;let m=cache.get(id);if(!m){m=await loadModel(`models/${e.file}`,e,{glow:false,b64:V.b64});cache.set(id,m);}return {m,e};}
+/* 読み込み済みなら使い回し(使った順に並べ替え=LRU)。読み込み中のものは同じ Promise を共有して二重に読まない */
+const inflight=new Map();
+async function loadCached(e,opts){let m=cache.get(e.id);if(m){cache.delete(e.id);cache.set(e.id,m);return m;}
+  let pr=inflight.get(e.id);if(!pr){pr=loadModel(`models/${e.file}`,e,opts).then(x=>{cache.set(e.id,x);inflight.delete(e.id);return x;},err=>{inflight.delete(e.id);throw err;});inflight.set(e.id,pr);}return pr;}
+async function getTrackModel(id){const e=ALL.find(x=>x.id===id);if(!e)return null;const m=await loadCached(e,{glow:false,b64:V.b64});return {m,e};}
 let trackGen=0,roadGen=0;   // 読み込み中にモデルを切り替えたとき、古い軌道・道路の敷き込みが後から追加されて残る不具合を防ぐ世代番号
 async function buildTrack(){const gen=++trackGen;if(trackGroup){scene.remove(trackGroup);trackGroup=null;}const g=sceneGroup(entry);const fr=trackFrame(g);
   const self=isTrack(entry);let src=null;
   if(self){src={m:sig,e:entry};}else if(trackType!=='none'){src=await getTrackModel(TRACK_IDS[trackType]);}
-  if(gen!==trackGen||!src)return;const len=src.e.size[2];const n=Math.ceil(70/len/2);trackGroup=new THREE.Group();trackGroup.position.set(fr.x,fr.y,fr.z);trackGroup.rotation.y=fr.rot;scene.add(trackGroup);
+  if(gen!==trackGen||!src)return;const len=src.e.tile||src.e.size[2];const n=Math.ceil(70/len/2);trackGroup=new THREE.Group();trackGroup.position.set(fr.x,fr.y,fr.z);trackGroup.rotation.y=fr.rot;scene.add(trackGroup);
   for(let i=-n;i<=n;i++){if(self&&i===0)continue;const c=src.m.root.clone(true);c.position.z=i*len;c.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});trackGroup.add(c);}}
 function placeModel(){const g=sceneGroup(entry),fr=trackFrame(g);const r=sig.root;
   if(isTrack(entry)){r.rotation.y=fr.rot;r.position.set(fr.x,fr.y,fr.z);}
@@ -164,7 +169,7 @@ function trimCache(keep){const ids=[...cache.keys()].filter(id=>id!==keep&&!isTr
 /* ---------- loading / selecting ---------- */
 async function select(id,instant=false){const e=catalog.find(x=>x.id===id)||catalog[0];if(!e)return;const token=++loadToken;navId=e.id;
   $('spin').hidden=false;$('loading').style.display='none';
-  try{let s=cache.get(e.id);if(!s||s.root.parent&&s!==sig&&false){s=await loadModel(`models/${e.file}`,e,{b64:V.b64});cache.set(e.id,s);}
+  try{const s=await loadCached(e,{b64:V.b64});
     if(token!==loadToken)return;
     if(sig)scene.remove(sig.root);
     entry=e;sig=s;sig.glowK=env.glow;scene.add(sig.root);
@@ -172,7 +177,7 @@ async function select(id,instant=false){const e=catalog.find(x=>x.id===id)||cata
     const self=isTrack(e);document.querySelectorAll('#trackSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===trackType));$('trackSeg').classList.toggle('off',self||isRoadway(e));$('onTrackSw').classList.toggle('off',self);
     clock=0;mode=entry.cycle?'auto':'manual';buildStates();buildOptions();
     if(entry.states&&entry.states.length){if(mode==='manual')sig.setState(entry.states[0].id,true);else sig.setState(cycleAt(entry.cycle,0).s,true);}
-    applyDisplay();await refreshTrack();
+    applyDisplay();await refreshTrack();if(token!==loadToken)return;   // 軌道・道路の読み込み待ちの間に、別のモデルへ切り替わっていたら、画面の更新をやめる
     $('grp').textContent=e.path.map((_,i)=>catName(e.path.slice(0,i+1).join('/'))).join(' / ');$('mname').textContent=e.name;$('desc').textContent=e.desc;$('dims').textContent=e.dims||'';$('fid').textContent=e.dir;
     $('fSize').textContent=`${e.size[1].toFixed(2)} m`;$('fTris').textContent=`${(e.tris/1000).toFixed(e.tris>99999?0:1)}k`;$('fBytes').textContent=e.bytes<1048576*.95?`${Math.max(1,Math.round(e.bytes/1024))} KB`:`${(e.bytes/1048576).toFixed(1)} MB`;
     document.querySelectorAll('.item').forEach(b=>b.classList.toggle('sel',b.dataset.id===e.id));if(!LIB){openGroupOf(e);const it=document.querySelector(`.item[data-id="${e.id}"]`);if(it&&!THUMB)it.scrollIntoView({block:'nearest'});}
@@ -190,7 +195,7 @@ function measure(){const b=visibleBox(sig.root);for(const g of[trackGroup,roadGr
   boxInfo={box:b,center:b.getCenter(new THREE.Vector3()),size:b.getSize(new THREE.Vector3())};}
 function viewPose(name){const {center:c,size:s}=boxInfo;const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
   const H=stage.clientHeight,Hv=Math.max(120,H-coverH()-54),k=H/Hv;   // 下のボタン列ぶんも避ける                    // シートに隠れない高さに収める
-  const vFit=(s.y*.62)/tf*k*1.08,hFit=(Math.hypot(s.x,s.z)*.55)/(tf*camera.aspect);
+  const vFit=(Math.max(s.y,Math.hypot(s.x,s.z)*.3)*.62)/tf*k*1.08,hFit=(Math.hypot(s.x,s.z)*.55)/(tf*camera.aspect);
   let dist=Math.max(vFit,hFit,.8);
   const dirs={all:[.55,.22,1],front:[0,.04,1],side:[1,.04,0],back:[0,.04,-1],top:[0,1,.001]};
   if(name==='lamp'&&entry.focus){const f=entry.focus,v=entry.view,r=sig.root.position;const tgt=new THREE.Vector3(r.x+f[0],r.y+f[1]+.1,r.z+f[2]);const k=camera.aspect<1?1.9:1;return {pos:tgt.clone().add(new THREE.Vector3(v[0]*k,v[1]*k,v[2]*k)),tgt};}

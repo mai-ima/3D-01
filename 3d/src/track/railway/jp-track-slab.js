@@ -1,7 +1,7 @@
 import {THREE,add,roundBox} from '../../kit/index.js';
 import {TM,railMesh,seatDetail,concreteMat} from '../../kit/track-parts.js';
 const LEN=9.86,GAUGE=1.435,HEAD=.065;
-export default {id:'jp-track-slab',name:'スラブ軌道(標準軌1435mm・60kgレール)',
+export default {id:'jp-track-slab',tile:9.86,name:'スラブ軌道(標準軌1435mm・60kgレール)',
   desc:'新幹線・高架橋・地下鉄で使われるコンクリート軌道スラブ。軌道スラブ(約2.34×4.93m)2枚分を1単位とし、締結装置を0.625m間隔で配置。',
   dims:'軌間1435mm / 長さ9.86m / スラブ幅2.34m',options:[],
   build(){const root=new THREE.Group(),L={};const cm=concreteMat();

@@ -1,7 +1,7 @@
 import {THREE,add,roundBox} from '../../kit/index.js';
 import {TM,railMesh,ballastBed,ballastStones,sleeperGeo,seatDetail,concreteMat,ballastMat} from '../../kit/track-parts.js';
 const LEN=12,GAUGE=1.067,HEAD=.065,SEAT=.045;      // まくらぎ上面を y=+0.045 に置く
-export default {id:'jp-track-ballast',name:'砂利道床 軌道(狭軌1067mm・50Nレール・PCまくらぎ)',
+export default {id:'jp-track-ballast',tile:12,name:'砂利道床 軌道(狭軌1067mm・50Nレール・PCまくらぎ)',
   desc:'JR在来線・私鉄で最も一般的な有道床軌道。50Nレール、3号PCまくらぎ(長さ2.0m・間隔0.6m)、板ばねクリップ、バラスト道床。12mごとに連結して使う。',
   dims:'軌間1067mm / 長さ12m / 道床幅 約4.8m',options:[],
   build(){const root=new THREE.Group(),L={};

@@ -184,3 +184,10 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 }
 /* 概要の見出し: パスが長くても「概要」を折らない */
 .plate>h3{white-space:nowrap}.plate>h3 small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 未対応の指摘への対応 ---------- */
+#srchClear{border:0;background:none;color:var(--blue);font-size:20px;line-height:1;min-width:44px;min-height:44px;padding:0;margin:0 -10px 0 0;cursor:pointer}
+#srchClear[hidden]{display:none}
+@media (max-width:340px){#title .g{display:none}#title:not(.dark){max-width:calc(100% - 118px)}}
+@media (min-width:600px) and (max-width:980px){#grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important}}
+#wetSw.off,#roadSeg.off,#trackSeg.off,#onTrackSw.off{cursor:not-allowed}

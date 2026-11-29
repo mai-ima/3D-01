@@ -3,7 +3,7 @@ import {TM,settsTexture,asphaltTex} from '../../kit/track-parts.js';
 const LEN=10,GAUGE=1.435;
 const girder=(sign)=>{const P=[[-.075,-.18],[.075,-.18],[.075,-.16],[.016,-.14],[.016,-.085],[.055,-.075],[.055,-.012],[.032,-.012],[.032,-.045],[0,-.045],[0,0],[-.05,0],[-.055,-.01],[-.055,-.075],[-.016,-.085],[-.016,-.14],[-.075,-.16]];
   const q=sign>0?P:P.map(([x,y])=>[-x,y]).reverse();const s=new THREE.Shape();q.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();return s;};
-export default {id:'jp-track-tram',name:'併用軌道(路面電車・溝付きレール・敷石舗装)',
+export default {id:'jp-track-tram',tile:10,name:'併用軌道(路面電車・溝付きレール・敷石舗装)',
   desc:'道路に埋め込まれた路面電車の軌道。フランジウェイ(溝)付きのガーダーレールと御影石の敷石舗装、両側はアスファルト。広島電鉄などの標準軌1435mm。',
   dims:'軌間1435mm / 長さ10m / 幅5.0m',options:[],
   build(){const root=new THREE.Group(),L={};
