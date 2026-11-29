@@ -26,7 +26,8 @@ const Q=()=>QUAL[quality];
 const canvas=$('gl'),stage=$('stage');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
 const COARSE=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<700;   // スマホ・タブレット: 描画負荷を下げる
-renderer.setPixelRatio(Math.min(devicePixelRatio,Q().dpr));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.setPixelRatio(Math.min(devicePixelRatio,Q().dpr));renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;   // 影は、モデル・オプション・環境・動く部品が変わったときだけ描き直す(毎フレーム描くと、AO の複数回描画で何倍にも重くなる)
+let shadowFrames=8;const markShadow=(n=8)=>{shadowFrames=Math.max(shadowFrames,n);};renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.05,800);camera.position.set(5,3,9);
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.07;controls.minDistance=.35;controls.maxDistance=60;controls.maxPolarAngle=Math.PI/2-.01;controls.autoRotateSpeed=1.4;
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:Q().samples}));
@@ -36,10 +37,12 @@ const gtao=new GTAOPass(scene,camera,256,256);gtao.output=GTAOPass.OUTPUT[q.get(
 {const _r=gtao.render.bind(gtao);gtao.render=function(...a){const bg=scene.background,dg=typeof dimGroup!=='undefined'?dimGroup:null,hid=[];scene.background=null;if(dg)dg.visible=false;scene.traverse(o=>{if((o.isSprite||o.isLine||o.isPoints)&&o.visible){o.visible=false;hid.push(o);}});try{_r(...a);}finally{scene.background=bg;if(dg)dg.visible=true;for(const o of hid)o.visible=true;}};}
 composer.addPass(gtao);
 const AOENG=q.get('aoeng')||'n8';
-const n8=new N8AOPass(scene,camera,256,256);Object.assign(n8.configuration,{aoRadius:.9,distanceFalloff:.5,intensity:2.4,aoSamples:16,denoiseSamples:8,denoiseRadius:10,halfRes:false,screenSpaceRadius:false,gammaCorrection:false,transparencyAware:true});
+const n8=new N8AOPass(scene,camera,256,256);Object.assign(n8.configuration,{aoRadius:.9,distanceFalloff:.5,intensity:2.4,aoSamples:16,denoiseSamples:8,denoiseRadius:10,halfRes:false,screenSpaceRadius:false,gammaCorrection:false});   // 透過物の検出は自動(常に有効にすると、毎フレーム余分にシーンを描く)
 composer.addPass(n8);
 /** AO の切り替え。N8AO は景色の描画も自分で行うので、そのとき通常の描画パスは止める */
-function setAO(on){smaa.enabled=!!on;const useN=AOENG==='n8';rpass.enabled=!(on&&useN);n8.enabled=!!(on&&useN);gtao.enabled=!!(on&&!useN);}                                         // 接触の陰影(アンビエントオクルージョン): 接合部・地面との接地・くぼみに自然な影を出す
+let aoOn=null;
+function setAO(on){smaa.enabled=true;const useN=AOENG==='n8';if(aoOn!==!!on){aoOn=!!on;const sm=on?0:Q().samples;for(const rt of[composer.renderTarget1,composer.renderTarget2]){if(rt.samples!==sm){rt.samples=sm;rt.dispose();}}}   // AO の描画は多重標本化(MSAA)が効かないので、AO 有効時はその分のメモリを使わない
+  rpass.enabled=!(on&&useN);n8.enabled=!!(on&&useN);gtao.enabled=!!(on&&!useN);}                                         // 接触の陰影(アンビエントオクルージョン): 接合部・地面との接地・くぼみに自然な影を出す
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.25,.55,1.3);composer.addPass(bloom);composer.addPass(new OutputPass());
 const smaa=new SMAAPass(256,256);composer.addPass(smaa);   // 輪郭のギザギザを抑える(画質「高」のみ。AO の描画は多重標本化(MSAA)が効かないため)
 const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(Q().shadow,Q().shadow);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-7,near:1,far:140});sun.shadow.bias=-.0003;sun.shadow.normalBias=.02;sun.shadow.radius=3;
@@ -47,6 +50,8 @@ scene.add(sun,sun.target);
 const plight=new THREE.PointLight(0xffffff,0,9,2);scene.add(plight);
 const env=createEnvironment({scene,renderer,bloom,sun});
 let dprMax=Math.min(devicePixelRatio,Q().dpr),dprNow=dprMax,ema=16.7,tAdapt=0,lastTs=0;
+/** 解像度の倍率。composer の内部バッファ(AO・ブルーム)にも反映する(renderer だけ変えても内部は起動時の倍率のままになる) */
+const setDPR=v=>{dprNow=v;renderer.setPixelRatio(v);composer.setPixelRatio(v);};
 bloom.enabled=Q().bloom;setAO(Q().ao&&(!THUMB||q.has('ao')));
 let SH=0;const mqPhone=matchMedia('(max-width:980px)'),mqLand=matchMedia('(max-width:980px) and (orientation:landscape) and (max-height:560px)');
 const sheetOn=()=>!THUMB&&mqPhone.matches&&!mqLand.matches;
@@ -54,7 +59,8 @@ function coverH(){if(!sheetOn())return 0;const sh=$('sheet'),st=stage.getBoundin
 function applyView(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const c=coverH();
   if(c>0){camera.setViewOffset(w,h,0,Math.round(c/2),w,h);}else camera.clearViewOffset();camera.updateProjectionMatrix();}   // 3Dモデルをシートに隠れない領域の中央へ   // 3Dモデルをシートに隠れない領域の中央へ
 let userMoved=false;
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);composer.setSize(w,h);camera.aspect=w/h;applyView();if(!userMoved&&typeof entry!=='undefined'&&entry&&boxInfo)setTimeout(()=>flyTo(curView||'all',true),0);}
+let lastW=0,lastH=0;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);composer.setSize(w,h);camera.aspect=w/h;applyView();const changed=w!==lastW||h!==lastH;lastW=w;lastH=h;if(changed&&!userMoved&&typeof entry!=='undefined'&&entry&&boxInfo)setTimeout(()=>flyTo(curView||'all',true),0);}   // 解像度だけの変更ではカメラを戻さない
 new ResizeObserver(resize).observe(stage);resize();
 
 /* ---------- state ---------- */
@@ -63,7 +69,7 @@ let trackType='none',onTrack=false,roadType='none',roadGroup=null;
 const ROAD_IDS={national:'jp-roadway-national',regional:'jp-roadway-regional',arterial:'jp-roadway-arterial',expressway:'jp-roadway-expressway'};
 const isRoadway=e=>e.path[0]==='roadway';
 const SURF_POS={'jp-surface-manhole':[4.65,-.15,0],'jp-surface-grating':[2.62,-.146,0]};   // 路面の高さに合わせる(車道は y=-0.15)
-const cache=new Map(),orig=new Map();let tween=null,loadToken=0,boxInfo=null,dimGroup=null,uiSig='',trackGroup=null;
+const cache=new Map(),orig=new WeakMap();   // orig は破棄したモデルのメッシュを保持し続けないよう WeakMaplet tween=null,loadToken=0,boxInfo=null,dimGroup=null,uiSig='',trackGroup=null;
 const storeGet=k=>{try{return localStorage.getItem(k);}catch{return null;}};const storeSet=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};
 
 /* ---------- classification ---------- */
@@ -123,7 +129,7 @@ function buildStates(){const box=$('states');box.innerHTML='';const has=entry.st
 function buildOptions(){const box=$('opts');box.innerHTML='';const ops=entry.options||[];$('optSec').style.display=ops.length?'':'none';
   for(const op of ops){const w=document.createElement('div');w.className='opt';w.innerHTML=`<span>${op.label}</span>`;const seg=document.createElement('div');seg.className='seg sm';
     for(const c of op.choices){const b=document.createElement('button');b.textContent=c.label;b.dataset.c=c.id;if(c.id===sig.options[op.id])b.classList.add('on');
-      b.addEventListener('click',()=>{sig.setOption(op.id,c.id);seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));applyDisplay();if(isRoadway(entry))buildRoad();else if(isTrack(entry))buildTrack();});seg.appendChild(b);}
+      b.addEventListener('click',()=>{sig.setOption(op.id,c.id);seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));applyDisplay();markShadow();measure();if(showDims)buildDims();if(isRoadway(entry))buildRoad();else if(isTrack(entry))buildTrack();});seg.appendChild(b);}
     w.appendChild(seg);box.appendChild(w);}}
 function setMode(m){if(!entry.states||!entry.states.length)return;if(m==='night'&&!entry.night)return;mode=m;if(m==='night')sig.setState(entry.night);uiSig='';}
 
@@ -147,7 +153,7 @@ async function buildRoad(){const gen=++roadGen;if(roadGroup){scene.remove(roadGr
   if(self)src={m:sig,e:entry};else if(roadType!=='none')src=await getTrackModel(ROAD_IDS[roadType]);
   if(gen!==roadGen||!src)return;roadGroup=new THREE.Group();scene.add(roadGroup);
   for(let i=-3;i<=3;i++){if(self&&i===0)continue;const c=src.m.root.clone(true);c.position.z=i*20;c.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});roadGroup.add(c);}}
-async function refreshTrack(){const tracked=isTrack(entry)||trackType!=='none';env.set({track:tracked,deck:trackType==='ballast'&&!isTrack(entry),group:sceneGroup(entry),road:roadType!=='none'||isRoadway(entry)});placeModel();await buildTrack();await buildRoad();measure();if(showDims)buildDims();}
+async function refreshTrack(){const tracked=isTrack(entry)||trackType!=='none';env.set({track:tracked,deck:trackType==='ballast'&&!isTrack(entry),group:sceneGroup(entry),road:roadType!=='none'||isRoadway(entry)});placeModel();await buildTrack();await buildRoad();markShadow();measure();if(showDims)buildDims();}
 
 /* ---------- memory: 読み込み済みモデルは最大6件(iPhoneのメモリ対策) ---------- */
 const isTrackId=id=>Object.values(TRACK_IDS).includes(id)||Object.values(ROAD_IDS).includes(id);
@@ -169,11 +175,16 @@ async function select(id,instant=false){const e=catalog.find(x=>x.id===id)||cata
     $('fSize').textContent=`${e.size[1].toFixed(2)} m`;$('fTris').textContent=`${(e.tris/1000).toFixed(e.tris>99999?0:1)}k`;$('fBytes').textContent=e.bytes<1048576*.95?`${Math.max(1,Math.round(e.bytes/1024))} KB`:`${(e.bytes/1048576).toFixed(1)} MB`;
     document.querySelectorAll('.item').forEach(b=>b.classList.toggle('sel',b.dataset.id===e.id));if(!LIB){openGroupOf(e);const it=document.querySelector(`.item[data-id="${e.id}"]`);if(it&&!THUMB)it.scrollIntoView({block:'nearest'});}
     storeSet('last',e.id);if(!THUMB&&location.hash.slice(1)!==e.id)history.replaceState(null,'','#'+e.id);
-    userMoved=false;flyTo(q.get('view')||'all',instant||THUMB);uiSig='';$('spin').hidden=true;trimCache(e.id);
+    userMoved=false;markShadow();flyTo(q.get('view')||'all',instant||THUMB);uiSig='';$('spin').hidden=true;trimCache(e.id);
   }catch(err){console.error(err);$('spin').hidden=true;$('loading').style.display='grid';$('loading').textContent='読み込みに失敗しました: '+err.message;}}
 
 /* ---------- camera ---------- */
-function measure(){const b=new THREE.Box3().setFromObject(sig.root);boxInfo={box:b,center:b.getCenter(new THREE.Vector3()),size:b.getSize(new THREE.Vector3())};}
+/** 見えているメッシュだけの外接箱(隠れたオプションの形状を含めない。Box3.setFromObject は visible を見ない) */
+function visibleBox(root){const b=new THREE.Box3(),t=new THREE.Box3();root.updateMatrixWorld(true);
+  root.traverse(o=>{if(!o.isMesh||!o.geometry)return;for(let q=o;q;q=q.parent)if(!q.visible)return;if(o.name.startsWith('lamp')&&!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();t.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);b.union(t);});
+  return b.isEmpty()?new THREE.Box3().setFromObject(root):b;}
+function measure(){const b=visibleBox(sig.root);boxInfo={box:b,center:b.getCenter(new THREE.Vector3()),size:b.getSize(new THREE.Vector3())};}
 function viewPose(name){const {center:c,size:s}=boxInfo;const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
   const H=stage.clientHeight,Hv=Math.max(120,H-coverH()-54),k=H/Hv;   // 下のボタン列ぶんも避ける                    // シートに隠れない高さに収める
   const vFit=(s.y*.62)/tf*k*1.08,hFit=(Math.hypot(s.x,s.z)*.55)/(tf*camera.aspect);
@@ -183,8 +194,8 @@ function viewPose(name){const {center:c,size:s}=boxInfo;const tf=Math.tan(THREE.
   const dir=new THREE.Vector3(...(dirs[name]||dirs.all)).normalize();const tgt=c.clone();if(name==='all')tgt.y=Math.min(c.y,s.y*.5);
   if(isTrack(entry)){dist=Math.max(s.y*3,3.2)*1.4*Math.max(1,1.2/camera.aspect);tgt.copy(c);tgt.x=entry.path[1]==='tram'?c.x:c.x;}
   return {pos:tgt.clone().add(dir.multiplyScalar(dist)),tgt};}
-function applyQuality(q,save=true){if(!QUAL[q])return;quality=q;const c=Q();if(save)storeSet('quality',q);
-  dprMax=Math.min(devicePixelRatio,c.dpr);dprNow=dprMax;renderer.setPixelRatio(dprNow);
+function applyQuality(q,save=true){if(!QUAL[q])return;markShadow();quality=q;const c=Q();if(save)storeSet('quality',q);
+  dprMax=Math.min(devicePixelRatio,c.dpr);setDPR(dprMax);
   sun.shadow.mapSize.set(c.shadow,c.shadow);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}
   for(const rt of[composer.renderTarget1,composer.renderTarget2]){rt.samples=c.samples;rt.dispose();}
   bloom.enabled=c.bloom;setAO(c.ao);resize();document.querySelectorAll('#qSeg button').forEach(b=>b.classList.toggle('on',b.dataset.q===q));}
@@ -204,11 +215,11 @@ function applyDisplay(){if(!sig)return;sig.root.traverse(o=>{if(!o.isMesh)return
 function label(text){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#ffffffee';g.beginPath();g.roundRect(2,2,252,60,6);g.fill();g.strokeStyle='#0b4f9e';g.lineWidth=2;g.stroke();
   g.fillStyle='#0b4f9e';g.font='700 32px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,34);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.renderOrder=10;return s;}
-function buildDims(){clearDims();const b=new THREE.Box3().setFromObject(sig.root),size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());
+function buildDims(){clearDims();const b=visibleBox(sig.root),size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());
   dimGroup=new THREE.Group();const h=new THREE.Box3Helper(b,0x0b4f9e);h.material.depthTest=false;h.renderOrder=9;dimGroup.add(h);
   const u=Math.max(size.x,size.y,size.z)*.065;const mk=(t,x,y,z)=>{const s=label(t);s.scale.set(u*4,u,1);s.position.set(x,y,z);dimGroup.add(s);};
   mk(`H ${size.y.toFixed(2)} m`,b.max.x+u*2.4,center.y+size.y*.18,b.max.z);mk(`W ${size.x.toFixed(2)} m`,center.x,b.min.y-u*.9,b.max.z+u*.4);mk(`D ${size.z.toFixed(2)} m`,b.max.x+u*2.4,b.min.y+size.y*.06-u*.2,center.z+size.z*.15);scene.add(dimGroup);}
-function clearDims(){if(dimGroup){scene.remove(dimGroup);dimGroup=null;}}
+function clearDims(){if(dimGroup){scene.remove(dimGroup);dimGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose();}});dimGroup=null;}}
 
 /* ---------- controls wiring ---------- */
 function toggleOn(id,on){$(id).classList.toggle('on',on);}
@@ -218,7 +229,7 @@ function setDisp(d){disp=d;storeSet('disp',d);document.querySelectorAll('#disp b
 $('tDims').addEventListener('click',()=>{showDims=!showDims;toggleOn('tDims',showDims);showDims?buildDims():clearDims();});
 $('tSpin').addEventListener('click',()=>{spin=!spin;toggleOn('tSpin',spin);controls.autoRotate=spin;});
 document.querySelectorAll('#modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
-function setEnv(n){envName=n;storeSet('env',n);document.querySelectorAll('#envSeg button').forEach(x=>x.classList.toggle('on',x.dataset.e===n));env.set({mode:n,group:entry?sceneGroup(entry):'road'});
+function setEnv(n){markShadow();envName=n;storeSet('env',n);document.querySelectorAll('#envSeg button').forEach(x=>x.classList.toggle('on',x.dataset.e===n));env.set({mode:n,group:entry?sceneGroup(entry):'road'});
   if(sig)sig.glowK=env.glow;const out=n!=='studio';$('wetSw').classList.toggle('off',!out);
   $('title').classList.toggle('dark',n==='night'||n==='dusk');$('loading').classList.toggle('dark',n==='night'||n==='dusk');}
 document.querySelectorAll('#envSeg button').forEach(b=>b.addEventListener('click',()=>setEnv(b.dataset.e)));
@@ -263,8 +274,9 @@ function frame(ts){requestAnimationFrame(frame);if(document.hidden||(LIB&&view==
   if(ts-lastTs<Math.max(Q().gap,COARSE?14:0))return;lastTs=ts;                       // スマホは最大約50fpsに抑えて発熱・電池を節約
   const raw=clk.getDelta();const dt=Math.min(raw,.5),t=clk.elapsedTime;   // 極端に長い停止(タブ切替など)だけ打ち切る
   ema=ema*.94+Math.min(raw*1000,100)*.06;tAdapt+=raw;
-  if(tAdapt>1.2){tAdapt=0;if(ema>30&&dprNow>Q().minDpr){dprNow=Math.max(Q().minDpr,dprNow-.25);renderer.setPixelRatio(dprNow);resize();}   // 重いときは解像度を自動で下げる
-    else if(ema<18&&dprNow<dprMax){dprNow=Math.min(dprMax,dprNow+.25);renderer.setPixelRatio(dprNow);resize();}
+  if(tAdapt>1.2){tAdapt=0;const lim=Math.max(Q().gap,COARSE?14:0),hi=Math.max(30,lim*1.35+8),lo=Math.max(18,lim*1.1);   // 意図して間引いている間隔(gap)を、重さと取り違えない
+    if(ema>hi&&dprNow>Q().minDpr){setDPR(Math.max(Q().minDpr,dprNow-.25));resize();}   // 重いときは解像度を自動で下げる
+    else if(ema<lo&&dprNow<dprMax){setDPR(Math.min(dprMax,dprNow+.25));resize();}
     if(q.has('fps')){$('fps').style.display='block';$('fps').textContent=`${(1000/ema).toFixed(0)}fps · dpr ${dprNow}`;}}
   if(sig&&entry){let info=null;const has=entry.states&&entry.states.length;
     if(has){if(mode==='auto'&&entry.cycle){clock+=dt*speed;info=cycleAt(entry.cycle,clock);if(sig.stateId!==info.s)sig.setState(info.s);}
@@ -277,8 +289,9 @@ function frame(ts){requestAnimationFrame(frame);if(document.hidden||(LIB&&view==
     else{plight.intensity=0;}}
   if(tween){tween.t=Math.min(1,tween.t+dt/.9);const e=ease(tween.t);camera.position.lerpVectors(tween.fp,tween.tp,e);controls.target.lerpVectors(tween.ft,tween.tt,e);if(tween.t>=1)tween=null;}
   controls.update();
-  {const dist=camera.position.distanceTo(controls.target),near=Math.min(Math.max(dist*.02,.05),1),far=Math.max(400,dist*40);   // 奥行きの精度: 近いほど近面を寄せ、遠いほど遠面を伸ばす(スマホの低精度の深度でも、重なった面が乱れない)
+  {const dist=camera.position.distanceTo(controls.target),near=Math.min(Math.max(dist*.02,.05),1),far=Math.max(500,dist*40);   // 奥行きの精度: 近いほど近面を寄せ、遠いほど遠面を伸ばす(スマホの低精度の深度でも、重なった面が乱れない)
     if(Math.abs(near-camera.near)>camera.near*.15||Math.abs(far-camera.far)>camera.far*.15){camera.near=near;camera.far=far;camera.updateProjectionMatrix();}}
+  if(shadowFrames>0||(entry&&entry.anim)||tween){renderer.shadowMap.needsUpdate=true;if(shadowFrames>0)shadowFrames--;}
   composer.render();}
 
 /* ---------- boot ---------- */

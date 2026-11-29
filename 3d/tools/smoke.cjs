@@ -1,6 +1,6 @@
 // ビューアの動作確認(スモークテスト): npm run smoke  (先に npm run viewer でビルドしておく)
 //  一覧の折りたたみ / オプション切替 / 現示 / ライブラリの検索・詳細 / 遮断機の動き
-const {launch,openViewer}=require('./lib/open-viewer.cjs');
+const {launch,openViewer}=require('./lib/open-viewer.cjs');const NMODELS=require('../models/index.json').models.length;   // 収録数は index.json から(固定値にしない)
 (async()=>{const b=await launch();let ok=true;const T=(n,c,d='')=>{if(!c)ok=false;console.log(c?'✓':'✗',n,d);};
  // 信号ビューア
  let p=await openViewer(b,{query:'?model=jp-combo-arm-ped&env=day',w:1300,h:820,page:'signals'});await p.waitForTimeout(4500);
@@ -30,6 +30,6 @@ const {launch,openViewer}=require('./lib/open-viewer.cjs');
    await __api.openModel('jp-crossing-gate');await new Promise(r=>setTimeout(r,2500));o.detail=document.getElementById('app').dataset.view;
    __api.setMode('manual');__api.sig.setState('closed');await new Promise(r=>setTimeout(r,5500));o.arm=__api.sig.armNode&&+__api.sig.armNode.rotation.z.toFixed(2);
    __api.showView('grid');o.back=document.getElementById('app').dataset.view;return o;});
- T('ライブラリの一覧',r.cards===26,`cards=${r.cards}`);T('検索(踏切)',r.search>=2&&r.search<26,`hits=${r.search}`);
+ T('ライブラリの一覧',r.cards===NMODELS,`cards=${r.cards}`);T('検索(踏切)',r.search>=2&&r.search<NMODELS,`hits=${r.search}`);
  T('詳細表示→一覧へ戻る',r.detail==='detail'&&r.back==='grid');T('遮断機の降下',r.arm!==null&&Math.abs(r.arm)<.15,`arm=${r.arm}`);
  await b.close();process.exit(ok?0:1);})();

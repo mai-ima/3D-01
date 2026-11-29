@@ -37,10 +37,11 @@ export class Model{
   constructor(root,entry,{glow=true}={}){
     this.root=root;this.entry=entry;this.lamps={};this.stateId=null;this.state=null;this.glowK=.5;this.armNode=null;this.options={};this._optNodes={};
     root.traverse(o=>{
-      if(o.isMesh&&(o.name.startsWith('lamp_')||o.name.startsWith('lampB_'))){const key=o.name.replace(/^lamp[B]?_/,'');let L=this.lamps[key];
+      if(o.isMesh&&(o.name.startsWith('lamp_')||o.name.startsWith('lampB_'))){const key=o.name.replace(/^lamp[B]?_/,'').replace(/_\d+$/,'');   // 同名のランプは GLTFLoader が _1,_2… を付けるので、同じランプとして扱う(双頭の照明など)let L=this.lamps[key];
         if(!L){L=this.lamps[key]={key,meshes:[],mats:[],lit:new THREE.Color((o.material.userData||{}).litColor||'#ffffff'),k:(o.material.userData||{}).litIntensity||3.4,v:0,t:0,glow:null};}
         L.meshes.push(o);L.mats.push(o.material);
-        if(glow&&!L.glow&&o.name.startsWith('lamp_')){o.geometry.computeBoundingSphere();const r=o.geometry.boundingSphere.radius;if(r<.45){
+        if(glow&&!L.glow&&o.name.startsWith('lamp_')){o.geometry.computeBoundingSphere();o.updateWorldMatrix(true,false);const ws=new THREE.Vector3();o.getWorldScale(ws);const r=o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z);   // 量子化したモデルは、頂点が整数で、実寸はノードの拡大率にある
+        if(r<.45){
           const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:L.lit,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));
           s.scale.setScalar(Math.min(Math.max(r*3.2,.2),.7));
           // 光の広がりは灯のメッシュの位置に置く(親の原点ではない)。大きな板(表示板・電光掲示板)は面全体が光るので広がりは付けない

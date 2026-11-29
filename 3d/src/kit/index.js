@@ -4,13 +4,13 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 export const config={sprites:true,bulb:true,boost:false};
 /* 形状クラスの差し替え: boost のときは分割数を増やし、角の立った箱は小さな面取りつきの箱(UV は箱のまま)にする */
 const THREE={...THREE0};
-THREE.CylinderGeometry=class extends THREE0.CylinderGeometry{constructor(rt,rb,h,rs=8,hs=1,oe,ts,tl){super(rt,rb,h,config.boost?Math.max(rs,32):rs,hs,oe,ts,tl);}};
+THREE.CylinderGeometry=class extends THREE0.CylinderGeometry{constructor(rt,rb,h,rs=8,hs=1,oe,ts,tl){super(rt,rb,h,config.boost&&rs>8?Math.max(rs,32):rs,hs,oe,ts,tl);   // 8角形以下は意図した多角形(八角柱のポールなど)なので、そのままにする}};
 THREE.SphereGeometry=class extends THREE0.SphereGeometry{constructor(r,ws=32,hs=16,...a){super(r,config.boost?Math.max(ws,48):ws,config.boost?Math.max(hs,24):hs,...a);}};
 THREE.TorusGeometry=class extends THREE0.TorusGeometry{constructor(r,t,rs=12,ts=48,arc){super(r,t,config.boost?Math.max(rs,10):rs,config.boost?Math.max(ts,48):ts,arc);}};
 THREE.CircleGeometry=class extends THREE0.CircleGeometry{constructor(r,seg=32,...a){super(r,config.boost?Math.max(seg,64):seg,...a);}};
 THREE.ExtrudeGeometry=class extends THREE0.ExtrudeGeometry{constructor(sh,o={}){super(sh,config.boost?{...o,curveSegments:Math.max(o.curveSegments||12,16),bevelSegments:Math.max(o.bevelSegments||3,3)}:o);}};
 THREE.BoxGeometry=function BoxGeometry(w=1,h=1,d=1,ws=1,hs=1,ds=1){
-  if(config.boost&&ws===1&&hs===1&&ds===1&&Math.min(w,h,d)>=.05)return new RoundedBoxGeometry(w,h,d,2,Math.min(.012,Math.min(w,h,d)*.16));
+  if(config.boost&&ws===1&&hs===1&&ds===1&&Math.min(w,h,d)>=.05)return new RoundedBoxGeometry(w,h,d,1,Math.min(.012,Math.min(w,h,d)*.16));   // 分割1(面取り)。分割2だと1個300面になり重い
   return new THREE0.BoxGeometry(w,h,d,ws,hs,ds);};
 /* ---------- textures ---------- */
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
