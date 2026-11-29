@@ -62,7 +62,7 @@
   "barrier"
  ],
  "lamps": [],
- "tris": 16264,
+ "tris": 10888,
  "size": [
   0.67,
   2.42,
@@ -71,5 +71,5 @@
  "dir": "expressway/barrier/jp-exp-barrier-concrete",
  "file": "expressway/barrier/jp-exp-barrier-concrete/model.glb",
  "thumb": "expressway/barrier/jp-exp-barrier-concrete/thumb.jpg",
- "bytes": 81288
+ "bytes": 76940
 }

@@ -69,7 +69,8 @@ let trackType='none',onTrack=false,roadType='none',roadGroup=null;
 const ROAD_IDS={national:'jp-roadway-national',regional:'jp-roadway-regional',arterial:'jp-roadway-arterial',expressway:'jp-roadway-expressway'};
 const isRoadway=e=>e.path[0]==='roadway';
 const SURF_POS={'jp-surface-manhole':[4.65,-.15,0],'jp-surface-grating':[2.62,-.146,0]};   // 路面の高さに合わせる(車道は y=-0.15)
-const cache=new Map(),orig=new WeakMap();   // orig は破棄したモデルのメッシュを保持し続けないよう WeakMaplet tween=null,loadToken=0,boxInfo=null,dimGroup=null,uiSig='',trackGroup=null;
+// orig は破棄したモデルのメッシュを保持し続けないよう WeakMap
+const cache=new Map(),orig=new WeakMap();let tween=null,loadToken=0,boxInfo=null,dimGroup=null,uiSig='',trackGroup=null;
 const storeGet=k=>{try{return localStorage.getItem(k);}catch{return null;}};const storeSet=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};
 
 /* ---------- classification ---------- */

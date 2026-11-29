@@ -54,7 +54,7 @@
   "regional"
  ],
  "lamps": [],
- "tris": 2452,
+ "tris": 1876,
  "size": [
   9.32,
   1.12,
@@ -63,5 +63,5 @@
  "dir": "roadway/regional/jp-roadway-regional",
  "file": "roadway/regional/jp-roadway-regional/model.glb",
  "thumb": "roadway/regional/jp-roadway-regional/thumb.jpg",
- "bytes": 233020
+ "bytes": 231504
 }

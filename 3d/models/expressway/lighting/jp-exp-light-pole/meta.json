@@ -71,7 +71,7 @@
    "lit": "#f4f8ff"
   }
  ],
- "tris": 24186,
+ "tris": 22026,
  "size": [
   4.9,
   10.48,
@@ -80,5 +80,5 @@
  "dir": "expressway/lighting/jp-exp-light-pole",
  "file": "expressway/lighting/jp-exp-light-pole/model.glb",
  "thumb": "expressway/lighting/jp-exp-light-pole/thumb.jpg",
- "bytes": 505392
+ "bytes": 558156
 }

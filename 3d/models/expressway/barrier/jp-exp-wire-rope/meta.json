@@ -39,7 +39,7 @@
   "barrier"
  ],
  "lamps": [],
- "tris": 65240,
+ "tris": 64856,
  "size": [
   0.7,
   1.56,
@@ -48,5 +48,5 @@
  "dir": "expressway/barrier/jp-exp-wire-rope",
  "file": "expressway/barrier/jp-exp-wire-rope/model.glb",
  "thumb": "expressway/barrier/jp-exp-wire-rope/thumb.jpg",
- "bytes": 303984
+ "bytes": 314416
 }
