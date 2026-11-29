@@ -16,7 +16,7 @@ export function asphaltMat(w){if(!_asph){const c=noiseCanvas(512,'#3d3f43',60000
   return new THREE.MeshStandardMaterial({map:t,normalMap:nm,normalScale:new THREE.Vector2(.9,.9),roughness:.9});}
 const paintMat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.65,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 export const PAINT={white:paintMat(0xf2f2ec),yellow:paintMat(0xe8b415),blue:paintMat(0x2f86c4)};
-const conc=concreteMat('#b7b5ad',0,[1,1]);
+const conc=concreteMat('#bbbbba',0,[1,1]);
 const grass=()=>{const c=noiseCanvas(256,'#55683a',9000,160);const t=tex(c,{rep:[1,TILE/1.5]});t.userData.mimeType='image/jpeg';return new THREE.MeshStandardMaterial({map:t,roughness:1});};
 
 /* ---------- 面と区画線 ---------- */

@@ -232,7 +232,7 @@
    "lit": "#ff2a18"
   }
  ],
- "tris": 48064,
+ "tris": 48136,
  "size": [
   1.52,
   6.09,
@@ -241,5 +241,5 @@
  "dir": "signal/combined/jp-combo-vert-ped",
  "file": "signal/combined/jp-combo-vert-ped/model.glb",
  "thumb": "signal/combined/jp-combo-vert-ped/thumb.jpg",
- "bytes": 773384
+ "bytes": 2152932
 }

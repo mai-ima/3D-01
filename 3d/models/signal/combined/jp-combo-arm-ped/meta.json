@@ -232,14 +232,14 @@
    "lit": "#ff2a18"
   }
  ],
- "tris": 55406,
+ "tris": 55478,
  "size": [
   3.74,
   6.38,
-  0.61
+  0.6
  ],
  "dir": "signal/combined/jp-combo-arm-ped",
  "file": "signal/combined/jp-combo-arm-ped/model.glb",
  "thumb": "signal/combined/jp-combo-arm-ped/thumb.jpg",
- "bytes": 914760
+ "bytes": 2395728
 }

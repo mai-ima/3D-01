@@ -103,7 +103,7 @@
    "dir": "expressway/barrier/jp-exp-barrier-concrete",
    "file": "expressway/barrier/jp-exp-barrier-concrete/model.glb",
    "thumb": "expressway/barrier/jp-exp-barrier-concrete/thumb.jpg",
-   "bytes": 76292
+   "bytes": 771636
   },
   {
    "id": "jp-exp-cushion-drum",
@@ -155,7 +155,7 @@
    "dir": "expressway/barrier/jp-exp-cushion-drum",
    "file": "expressway/barrier/jp-exp-cushion-drum/model.glb",
    "thumb": "expressway/barrier/jp-exp-cushion-drum/thumb.jpg",
-   "bytes": 102780
+   "bytes": 2369932
   },
   {
    "id": "jp-exp-noise-wall",
@@ -222,7 +222,7 @@
    "dir": "expressway/barrier/jp-exp-noise-wall",
    "file": "expressway/barrier/jp-exp-noise-wall/model.glb",
    "thumb": "expressway/barrier/jp-exp-noise-wall/thumb.jpg",
-   "bytes": 91036
+   "bytes": 770244
   },
   {
    "id": "jp-exp-wire-rope",
@@ -265,16 +265,16 @@
     "barrier"
    ],
    "lamps": [],
-   "tris": 16280,
+   "tris": 16592,
    "size": [
     0.7,
-    1.56,
+    1.5,
     17.4
    ],
    "dir": "expressway/barrier/jp-exp-wire-rope",
    "file": "expressway/barrier/jp-exp-wire-rope/model.glb",
    "thumb": "expressway/barrier/jp-exp-wire-rope/thumb.jpg",
-   "bytes": 99088
+   "bytes": 1023608
   },
   {
    "id": "jp-exp-vms",
@@ -825,7 +825,7 @@
    "dir": "expressway/info/jp-exp-vms",
    "file": "expressway/info/jp-exp-vms/model.glb",
    "thumb": "expressway/info/jp-exp-vms/thumb.jpg",
-   "bytes": 890936
+   "bytes": 2710480
   },
   {
    "id": "jp-exp-light-pole",
@@ -904,12 +904,12 @@
    "size": [
     4.9,
     10.48,
-    0.48
+    0.44
    ],
    "dir": "expressway/lighting/jp-exp-light-pole",
    "file": "expressway/lighting/jp-exp-light-pole/model.glb",
    "thumb": "expressway/lighting/jp-exp-light-pole/thumb.jpg",
-   "bytes": 501536
+   "bytes": 1618520
   },
   {
    "id": "jp-exp-kilopost",
@@ -972,7 +972,7 @@
    "dir": "expressway/sign/jp-exp-kilopost",
    "file": "expressway/sign/jp-exp-kilopost/model.glb",
    "thumb": "expressway/sign/jp-exp-kilopost/thumb.jpg",
-   "bytes": 152880
+   "bytes": 717480
   },
   {
    "id": "jp-exp-sign-gantry",
@@ -1099,7 +1099,7 @@
    "dir": "expressway/sign/jp-exp-sign-gantry",
    "file": "expressway/sign/jp-exp-sign-gantry/model.glb",
    "thumb": "expressway/sign/jp-exp-sign-gantry/thumb.jpg",
-   "bytes": 2202736
+   "bytes": 6466996
   },
   {
    "id": "jp-exp-sign-route",
@@ -1163,7 +1163,7 @@
    "dir": "expressway/sign/jp-exp-sign-route",
    "file": "expressway/sign/jp-exp-sign-route/model.glb",
    "thumb": "expressway/sign/jp-exp-sign-route/thumb.jpg",
-   "bytes": 316540
+   "bytes": 1563488
   },
   {
    "id": "jp-toll-lane",
@@ -1427,7 +1427,7 @@
    "dir": "expressway/tollgate/jp-toll-lane",
    "file": "expressway/tollgate/jp-toll-lane/model.glb",
    "thumb": "expressway/tollgate/jp-toll-lane/thumb.jpg",
-   "bytes": 965064
+   "bytes": 3179400
   },
   {
    "id": "jp-barrier-guardpipe",
@@ -1494,7 +1494,7 @@
    "dir": "road/barrier/jp-barrier-guardpipe",
    "file": "road/barrier/jp-barrier-guardpipe/model.glb",
    "thumb": "road/barrier/jp-barrier-guardpipe/thumb.jpg",
-   "bytes": 76292
+   "bytes": 1203772
   },
   {
    "id": "jp-barrier-guardrail",
@@ -1542,7 +1542,7 @@
    "dir": "road/barrier/jp-barrier-guardrail",
    "file": "road/barrier/jp-barrier-guardrail/model.glb",
    "thumb": "road/barrier/jp-barrier-guardrail/thumb.jpg",
-   "bytes": 286136
+   "bytes": 1461188
   },
   {
    "id": "jp-const-barricade",
@@ -1599,7 +1599,7 @@
    "dir": "road/construction/jp-const-barricade",
    "file": "road/construction/jp-const-barricade/model.glb",
    "thumb": "road/construction/jp-const-barricade/thumb.jpg",
-   "bytes": 178628
+   "bytes": 539892
   },
   {
    "id": "jp-const-cone",
@@ -1662,7 +1662,7 @@
    "dir": "road/construction/jp-const-cone",
    "file": "road/construction/jp-const-cone/model.glb",
    "thumb": "road/construction/jp-const-cone/thumb.jpg",
-   "bytes": 322488
+   "bytes": 1040964
   },
   {
    "id": "jp-facility-bollard",
@@ -1725,7 +1725,7 @@
    "dir": "road/facility/jp-facility-bollard",
    "file": "road/facility/jp-facility-bollard/model.glb",
    "thumb": "road/facility/jp-facility-bollard/thumb.jpg",
-   "bytes": 251704
+   "bytes": 433568
   },
   {
    "id": "jp-facility-curve-mirror",
@@ -1773,7 +1773,7 @@
    "dir": "road/facility/jp-facility-curve-mirror",
    "file": "road/facility/jp-facility-curve-mirror/model.glb",
    "thumb": "road/facility/jp-facility-curve-mirror/thumb.jpg",
-   "bytes": 390468
+   "bytes": 1200372
   },
   {
    "id": "jp-facility-delineator",
@@ -1836,7 +1836,7 @@
    "dir": "road/facility/jp-facility-delineator",
    "file": "road/facility/jp-facility-delineator/model.glb",
    "thumb": "road/facility/jp-facility-delineator/thumb.jpg",
-   "bytes": 276228
+   "bytes": 798356
   },
   {
    "id": "jp-facility-rubber-pole",
@@ -1888,7 +1888,7 @@
    "dir": "road/facility/jp-facility-rubber-pole",
    "file": "road/facility/jp-facility-rubber-pole/model.glb",
    "thumb": "road/facility/jp-facility-rubber-pole/thumb.jpg",
-   "bytes": 63476
+   "bytes": 292968
   },
   {
    "id": "jp-light-road",
@@ -1966,7 +1966,7 @@
    "dir": "road/lighting/jp-light-road",
    "file": "road/lighting/jp-light-road/model.glb",
    "thumb": "road/lighting/jp-light-road/thumb.jpg",
-   "bytes": 401408
+   "bytes": 613852
   },
   {
    "id": "jp-light-sidewalk",
@@ -2049,7 +2049,7 @@
    "dir": "road/lighting/jp-light-sidewalk",
    "file": "road/lighting/jp-light-sidewalk/model.glb",
    "thumb": "road/lighting/jp-light-sidewalk/thumb.jpg",
-   "bytes": 137592
+   "bytes": 214112
   },
   {
    "id": "jp-sign-guide",
@@ -2097,7 +2097,7 @@
    "dir": "road/sign/jp-sign-guide",
    "file": "road/sign/jp-sign-guide/model.glb",
    "thumb": "road/sign/jp-sign-guide/thumb.jpg",
-   "bytes": 205956
+   "bytes": 497628
   },
   {
    "id": "jp-sign-speed",
@@ -2168,7 +2168,7 @@
    "dir": "road/sign/jp-sign-speed",
    "file": "road/sign/jp-sign-speed/model.glb",
    "thumb": "road/sign/jp-sign-speed/thumb.jpg",
-   "bytes": 466244
+   "bytes": 1024996
   },
   {
    "id": "jp-sign-stop",
@@ -2200,7 +2200,7 @@
    "dir": "road/sign/jp-sign-stop",
    "file": "road/sign/jp-sign-stop/model.glb",
    "thumb": "road/sign/jp-sign-stop/thumb.jpg",
-   "bytes": 274520
+   "bytes": 600204
   },
   {
    "id": "jp-sign-warning",
@@ -2252,7 +2252,7 @@
    "dir": "road/sign/jp-sign-warning",
    "file": "road/sign/jp-sign-warning/model.glb",
    "thumb": "road/sign/jp-sign-warning/thumb.jpg",
-   "bytes": 321108
+   "bytes": 693448
   },
   {
    "id": "jp-surface-curb",
@@ -2319,7 +2319,7 @@
    "dir": "road/surface/jp-surface-curb",
    "file": "road/surface/jp-surface-curb/model.glb",
    "thumb": "road/surface/jp-surface-curb/thumb.jpg",
-   "bytes": 87368
+   "bytes": 423880
   },
   {
    "id": "jp-surface-grating",
@@ -2367,7 +2367,7 @@
    "dir": "road/surface/jp-surface-grating",
    "file": "road/surface/jp-surface-grating/model.glb",
    "thumb": "road/surface/jp-surface-grating/thumb.jpg",
-   "bytes": 28732
+   "bytes": 140104
   },
   {
    "id": "jp-surface-manhole",
@@ -2415,7 +2415,7 @@
    "dir": "road/surface/jp-surface-manhole",
    "file": "road/surface/jp-surface-manhole/model.glb",
    "thumb": "road/surface/jp-surface-manhole/thumb.jpg",
-   "bytes": 77652
+   "bytes": 195700
   },
   {
    "id": "jp-surface-tenji",
@@ -2479,7 +2479,7 @@
    "dir": "road/surface/jp-surface-tenji",
    "file": "road/surface/jp-surface-tenji/model.glb",
    "thumb": "road/surface/jp-surface-tenji/thumb.jpg",
-   "bytes": 71460
+   "bytes": 1076104
   },
   {
    "id": "jp-roadway-arterial",
@@ -2542,7 +2542,7 @@
    "dir": "roadway/arterial/jp-roadway-arterial",
    "file": "roadway/arterial/jp-roadway-arterial/model.glb",
    "thumb": "roadway/arterial/jp-roadway-arterial/thumb.jpg",
-   "bytes": 252904
+   "bytes": 588940
   },
   {
    "id": "jp-roadway-expressway",
@@ -2617,7 +2617,7 @@
    "dir": "roadway/expressway/jp-roadway-expressway",
    "file": "roadway/expressway/jp-roadway-expressway/model.glb",
    "thumb": "roadway/expressway/jp-roadway-expressway/thumb.jpg",
-   "bytes": 249544
+   "bytes": 556624
   },
   {
    "id": "jp-roadway-national",
@@ -2688,7 +2688,7 @@
    "dir": "roadway/national/jp-roadway-national",
    "file": "roadway/national/jp-roadway-national/model.glb",
    "thumb": "roadway/national/jp-roadway-national/thumb.jpg",
-   "bytes": 230404
+   "bytes": 504732
   },
   {
    "id": "jp-roadway-regional",
@@ -2755,7 +2755,7 @@
    "dir": "roadway/regional/jp-roadway-regional",
    "file": "roadway/regional/jp-roadway-regional/model.glb",
    "thumb": "roadway/regional/jp-roadway-regional/thumb.jpg",
-   "bytes": 224736
+   "bytes": 436652
   },
   {
    "id": "jp-combo-arm-ped",
@@ -2991,16 +2991,16 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 55406,
+   "tris": 55478,
    "size": [
     3.74,
     6.38,
-    0.61
+    0.6
    ],
    "dir": "signal/combined/jp-combo-arm-ped",
    "file": "signal/combined/jp-combo-arm-ped/model.glb",
    "thumb": "signal/combined/jp-combo-arm-ped/thumb.jpg",
-   "bytes": 914760
+   "bytes": 2395728
   },
   {
    "id": "jp-combo-vert-ped",
@@ -3236,7 +3236,7 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 48064,
+   "tris": 48136,
    "size": [
     1.52,
     6.09,
@@ -3245,7 +3245,7 @@
    "dir": "signal/combined/jp-combo-vert-ped",
    "file": "signal/combined/jp-combo-vert-ped/model.glb",
    "thumb": "signal/combined/jp-combo-vert-ped/thumb.jpg",
-   "bytes": 773384
+   "bytes": 2152932
   },
   {
    "id": "jp-crossing-alarm",
@@ -3490,7 +3490,7 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 45214,
+   "tris": 45310,
    "size": [
     1.6,
     4.5,
@@ -3499,7 +3499,7 @@
    "dir": "signal/crossing/jp-crossing-alarm",
    "file": "signal/crossing/jp-crossing-alarm/model.glb",
    "thumb": "signal/crossing/jp-crossing-alarm/thumb.jpg",
-   "bytes": 449860
+   "bytes": 2030408
   },
   {
    "id": "jp-crossing-gate",
@@ -3577,16 +3577,16 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 9418,
+   "tris": 9770,
    "size": [
-    5.27,
+    5.45,
     1.5,
     0.55
    ],
    "dir": "signal/crossing/jp-crossing-gate",
    "file": "signal/crossing/jp-crossing-gate/model.glb",
    "thumb": "signal/crossing/jp-crossing-gate/thumb.jpg",
-   "bytes": 158400
+   "bytes": 447896
   },
   {
    "id": "jp-bike-ped",
@@ -3712,7 +3712,7 @@
    "dir": "signal/pedestrian/jp-bike-ped",
    "file": "signal/pedestrian/jp-bike-ped/model.glb",
    "thumb": "signal/pedestrian/jp-bike-ped/thumb.jpg",
-   "bytes": 331952
+   "bytes": 697904
   },
   {
    "id": "jp-ped-button",
@@ -3785,7 +3785,7 @@
    "dir": "signal/pedestrian/jp-ped-button",
    "file": "signal/pedestrian/jp-ped-button/model.glb",
    "thumb": "signal/pedestrian/jp-ped-button/thumb.jpg",
-   "bytes": 188860
+   "bytes": 339796
   },
   {
    "id": "jp-ped-count",
@@ -4115,7 +4115,7 @@
    "dir": "signal/pedestrian/jp-ped-count",
    "file": "signal/pedestrian/jp-ped-count/model.glb",
    "thumb": "signal/pedestrian/jp-ped-count/thumb.jpg",
-   "bytes": 424952
+   "bytes": 1273840
   },
   {
    "id": "jp-ped-led",
@@ -4276,7 +4276,7 @@
    "dir": "signal/pedestrian/jp-ped-led",
    "file": "signal/pedestrian/jp-ped-led/model.glb",
    "thumb": "signal/pedestrian/jp-ped-led/thumb.jpg",
-   "bytes": 413244
+   "bytes": 861540
   },
   {
    "id": "jp-rail-3",
@@ -4404,7 +4404,7 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 33648,
+   "tris": 33720,
    "size": [
     0.47,
     4.91,
@@ -4413,7 +4413,7 @@
    "dir": "signal/rail/jp-rail-3",
    "file": "signal/rail/jp-rail-3/model.glb",
    "thumb": "signal/rail/jp-rail-3/thumb.jpg",
-   "bytes": 566836
+   "bytes": 1583800
   },
   {
    "id": "jp-rail-4",
@@ -4557,7 +4557,7 @@
      "lit": "#00e6a2"
     }
    ],
-   "tris": 41744,
+   "tris": 41840,
    "size": [
     0.47,
     5.18,
@@ -4566,7 +4566,7 @@
    "dir": "signal/rail/jp-rail-4",
    "file": "signal/rail/jp-rail-4/model.glb",
    "thumb": "signal/rail/jp-rail-4/thumb.jpg",
-   "bytes": 569496
+   "bytes": 1803676
   },
   {
    "id": "jp-rail-5",
@@ -4728,7 +4728,7 @@
      "lit": "#00e6a2"
     }
    ],
-   "tris": 49830,
+   "tris": 49950,
    "size": [
     0.47,
     5.45,
@@ -4737,7 +4737,7 @@
    "dir": "signal/rail/jp-rail-5",
    "file": "signal/rail/jp-rail-5/model.glb",
    "thumb": "signal/rail/jp-rail-5/thumb.jpg",
-   "bytes": 571228
+   "bytes": 2008004
   },
   {
    "id": "jp-rail-relay",
@@ -4861,7 +4861,7 @@
      "lit": "#f4f8ff"
     }
    ],
-   "tris": 59148,
+   "tris": 59316,
    "size": [
     0.8,
     4.15,
@@ -4870,7 +4870,7 @@
    "dir": "signal/rail/jp-rail-relay",
    "file": "signal/rail/jp-rail-relay/model.glb",
    "thumb": "signal/rail/jp-rail-relay/thumb.jpg",
-   "bytes": 369880
+   "bytes": 2044884
   },
   {
    "id": "jp-tram",
@@ -5001,16 +5001,16 @@
      "lit": "#ffa800"
     }
    ],
-   "tris": 28888,
+   "tris": 28984,
    "size": [
-    1.43,
+    1.42,
     5.49,
     0.54
    ],
    "dir": "signal/tram/jp-tram",
    "file": "signal/tram/jp-tram/model.glb",
    "thumb": "signal/tram/jp-tram/thumb.jpg",
-   "bytes": 377520
+   "bytes": 973432
   },
   {
    "id": "jp-tram-symbol",
@@ -5132,7 +5132,7 @@
      "lit": "#00e6a2"
     }
    ],
-   "tris": 28292,
+   "tris": 28388,
    "size": [
     1.39,
     5.49,
@@ -5141,7 +5141,7 @@
    "dir": "signal/tram/jp-tram-symbol",
    "file": "signal/tram/jp-tram-symbol/model.glb",
    "thumb": "signal/tram/jp-tram-symbol/thumb.jpg",
-   "bytes": 283184
+   "bytes": 930624
   },
   {
    "id": "jp-tram-with-vehicle",
@@ -5339,7 +5339,7 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 63590,
+   "tris": 63758,
    "size": [
     4.39,
     6.48,
@@ -5348,7 +5348,7 @@
    "dir": "signal/tram/jp-tram-with-vehicle",
    "file": "signal/tram/jp-tram-with-vehicle/model.glb",
    "thumb": "signal/tram/jp-tram-with-vehicle/thumb.jpg",
-   "bytes": 843216
+   "bytes": 2487808
   },
   {
    "id": "jp-veh-arrow",
@@ -5561,16 +5561,16 @@
      "lit": "#00e6a2"
     }
    ],
-   "tris": 57760,
+   "tris": 57904,
    "size": [
     3.54,
     6.38,
-    0.61
+    0.6
    ],
    "dir": "signal/vehicle/jp-veh-arrow",
    "file": "signal/vehicle/jp-veh-arrow/model.glb",
    "thumb": "signal/vehicle/jp-veh-arrow/thumb.jpg",
-   "bytes": 753348
+   "bytes": 2311540
   },
   {
    "id": "jp-veh-center-pole",
@@ -5750,7 +5750,7 @@
      "lit": "#00e6a2"
     }
    ],
-   "tris": 114676,
+   "tris": 114964,
    "size": [
     1.44,
     5.59,
@@ -5759,7 +5759,7 @@
    "dir": "signal/vehicle/jp-veh-center-pole",
    "file": "signal/vehicle/jp-veh-center-pole/model.glb",
    "thumb": "signal/vehicle/jp-veh-center-pole/thumb.jpg",
-   "bytes": 502832
+   "bytes": 4052500
   },
   {
    "id": "jp-veh-flash",
@@ -5879,7 +5879,7 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 23846,
+   "tris": 23894,
    "size": [
     1.7,
     5.69,
@@ -5888,7 +5888,7 @@
    "dir": "signal/vehicle/jp-veh-flash",
    "file": "signal/vehicle/jp-veh-flash/model.glb",
    "thumb": "signal/vehicle/jp-veh-flash/thumb.jpg",
-   "bytes": 443400
+   "bytes": 1231492
   },
   {
    "id": "jp-veh-h250-side",
@@ -6039,7 +6039,7 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 33942,
+   "tris": 34014,
    "size": [
     2.01,
     5.99,
@@ -6048,7 +6048,7 @@
    "dir": "signal/vehicle/jp-veh-h250-side",
    "file": "signal/vehicle/jp-veh-h250-side/model.glb",
    "thumb": "signal/vehicle/jp-veh-h250-side/thumb.jpg",
-   "bytes": 527716
+   "bytes": 1567176
   },
   {
    "id": "jp-veh-h300-arm",
@@ -6214,7 +6214,7 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 39568,
+   "tris": 39640,
    "size": [
     4.05,
     6.28,
@@ -6223,7 +6223,7 @@
    "dir": "signal/vehicle/jp-veh-h300-arm",
    "file": "signal/vehicle/jp-veh-h300-arm/model.glb",
    "thumb": "signal/vehicle/jp-veh-h300-arm/thumb.jpg",
-   "bytes": 629884
+   "bytes": 1721276
   },
   {
    "id": "jp-veh-hoodless",
@@ -6382,7 +6382,7 @@
    "dir": "signal/vehicle/jp-veh-hoodless",
    "file": "signal/vehicle/jp-veh-hoodless/model.glb",
    "thumb": "signal/vehicle/jp-veh-hoodless/thumb.jpg",
-   "bytes": 359992
+   "bytes": 1192144
   },
   {
    "id": "jp-veh-v-snow",
@@ -6548,7 +6548,7 @@
      "lit": "#00e6a2"
     }
    ],
-   "tris": 33648,
+   "tris": 33720,
    "size": [
     1.57,
     6.09,
@@ -6557,7 +6557,7 @@
    "dir": "signal/vehicle/jp-veh-v-snow",
    "file": "signal/vehicle/jp-veh-v-snow/model.glb",
    "thumb": "signal/vehicle/jp-veh-v-snow/thumb.jpg",
-   "bytes": 536536
+   "bytes": 1548304
   },
   {
    "id": "jp-veh-v250",
@@ -6707,7 +6707,7 @@
      "lit": "#00e6a2"
     }
    ],
-   "tris": 33432,
+   "tris": 33504,
    "size": [
     1.45,
     5.79,
@@ -6716,10 +6716,11 @@
    "dir": "signal/vehicle/jp-veh-v250",
    "file": "signal/vehicle/jp-veh-v250/model.glb",
    "thumb": "signal/vehicle/jp-veh-v250/thumb.jpg",
-   "bytes": 514004
+   "bytes": 1530140
   },
   {
    "id": "jp-track-ballast",
+   "tile": 12,
    "name": "砂利道床 軌道(狭軌1067mm・50Nレール・PCまくらぎ)",
    "desc": "JR在来線・私鉄で最も一般的な有道床軌道。50Nレール、3号PCまくらぎ(長さ2.0m・間隔0.6m)、板ばねクリップ、バラスト道床。12mごとに連結して使う。",
    "dims": "軌間1067mm / 長さ12m / 道床幅 約4.8m",
@@ -6729,19 +6730,20 @@
     "railway"
    ],
    "lamps": [],
-   "tris": 412720,
+   "tris": 188720,
    "size": [
     4.8,
-    0.58,
-    12.21
+    0.57,
+    12.13
    ],
    "dir": "track/railway/jp-track-ballast",
    "file": "track/railway/jp-track-ballast/model.glb",
    "thumb": "track/railway/jp-track-ballast/thumb.jpg",
-   "bytes": 2044804
+   "bytes": 2748824
   },
   {
    "id": "jp-track-slab",
+   "tile": 9.86,
    "name": "スラブ軌道(標準軌1435mm・60kgレール)",
    "desc": "新幹線・高架橋・地下鉄で使われるコンクリート軌道スラブ。軌道スラブ(約2.34×4.93m)2枚分を1単位とし、締結装置を0.625m間隔で配置。",
    "dims": "軌間1435mm / 長さ9.86m / スラブ幅2.34m",
@@ -6760,10 +6762,11 @@
    "dir": "track/railway/jp-track-slab",
    "file": "track/railway/jp-track-slab/model.glb",
    "thumb": "track/railway/jp-track-slab/thumb.jpg",
-   "bytes": 569032
+   "bytes": 1266204
   },
   {
    "id": "jp-track-tram",
+   "tile": 10,
    "name": "併用軌道(路面電車・溝付きレール・敷石舗装)",
    "desc": "道路に埋め込まれた路面電車の軌道。フランジウェイ(溝)付きのガーダーレールと御影石の敷石舗装、両側はアスファルト。広島電鉄などの標準軌1435mm。",
    "dims": "軌間1435mm / 長さ10m / 幅5.0m",
@@ -6782,7 +6785,7 @@
    "dir": "track/tram/jp-track-tram",
    "file": "track/tram/jp-track-tram/model.glb",
    "thumb": "track/tram/jp-track-tram/thumb.jpg",
-   "bytes": 296596
+   "bytes": 531772
   }
  ]
 }

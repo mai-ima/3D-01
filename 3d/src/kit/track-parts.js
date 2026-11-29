@@ -35,10 +35,12 @@ export function ballastBed(len,{w=4.8,crest=1.75,y0=-.025}={}){const sx=120,sz=M
   g.computeVertexNormals();return g;}
 /** 砂利(インスタンス) */
 export function ballastStones(len,count,{w=4.4,crest=1.75,y0=-.025,sleeperZ=[],mat}={}){
-  const geo=new THREE.IcosahedronGeometry(1,1);{const p=geo.attributes.position;for(let i=0;i<p.count;i++){const j=1+(hash(i,7)-.5)*.35;p.setXYZ(i,p.getX(i)*j,p.getY(i)*j,p.getZ(i)*j);}geo.computeVertexNormals();}const im=new THREE.InstancedMesh(geo,mat,count);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),pos=new THREE.Vector3();let n=0;
-  for(let i=0;i<count*3&&n<count;i++){const x=(Math.random()-.5)*w,z=(Math.random()-.5)*len;
+  let seed=12345;const rnd=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};   // 毎回同じ配置(書き出しを再現可能に)
+  const geo=new THREE.IcosahedronGeometry(1,0);{const p=geo.attributes.position;for(let i=0;i<p.count;i++){const j=1+(hash(Math.round(p.getX(i)*50)*131+Math.round(p.getY(i)*50)*17+Math.round(p.getZ(i)*50),7)-.5)*.35;   // 座標で決めて、同じ位置の頂点が同じだけ動く(隙間を作らない)
+    p.setXYZ(i,p.getX(i)*j,p.getY(i)*j,p.getZ(i)*j);}geo.computeVertexNormals();}const im=new THREE.InstancedMesh(geo,mat,count);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),pos=new THREE.Vector3();let n=0;
+  for(let i=0;i<count*3&&n<count;i++){const x=(rnd()-.5)*w,z=(rnd()-.5)*len;
     if(Math.abs(x)<1.3&&sleeperZ.some(sz=>Math.abs(z-sz)<.16))continue;const y=y0-Math.max(0,Math.abs(x)-crest)*.5+.004;
-    const r=.03+Math.random()*.035;sc.set(r*(.9+Math.random()*.6),r*(.55+Math.random()*.35),r*(.9+Math.random()*.6));e.set(Math.random()*6,Math.random()*6,Math.random()*6);q.setFromEuler(e);pos.set(x,y,z);m.compose(pos,q,sc);im.setMatrixAt(n++,m);}
+    const r=.024+rnd()*.022;sc.set(r*(.9+rnd()*.6),r*(.55+rnd()*.35),r*(.9+rnd()*.6));e.set(rnd()*6,rnd()*6,rnd()*6);q.setFromEuler(e);pos.set(x,y,z);m.compose(pos,q,sc);im.setMatrixAt(n++,m);}
   im.count=n;im.instanceMatrix.needsUpdate=true;return im;}
 /** PCまくらぎ(上面 y=top, 下面 top-0.2, 長さ 2.4m) */
 export function sleeperGeo(len=2.0){const s=new THREE.Shape();[[-.135,-.185],[.135,-.185],[.11,0],[-.11,0]].forEach(([z,y],i)=>i?s.lineTo(z,y):s.moveTo(z,y));s.closePath();

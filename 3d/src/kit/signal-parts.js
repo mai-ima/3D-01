@@ -99,11 +99,11 @@ const arrowStates=[
   {id:'r+l+r',label:'赤+左右矢印',on:['red','left','right']},{id:'fy',label:'黄点滅',flash:['yellow']},{id:'off',label:'消灯'}];
 function addSpeaker(parent,y,pr=.06){const sp=add(parent,roundBox(.2,.16,.13,.03,.006),MAT.white,0,y,pr+.04);for(let i=-3;i<=3;i++)add(sp,new THREE.BoxGeometry(.13,.006,.01),MAT.black,0,i*.016,.066);return sp;}
 function addButton(parent,L,y,pr=.06){const bx=new THREE.Group();bx.position.set(0,y,pr+.04);parent.add(bx);add(bx,roundBox(.17,.3,.085,.025,.006),MAT.yel);
-  const c=cv(256,420),x=c.getContext('2d');x.fillStyle='#f1c40f';x.fillRect(0,0,256,420);x.fillStyle='#111';x.textAlign='center';x.font='700 38px "Noto Sans JP",sans-serif';x.fillText('おして',128,56);x.fillText('ください',128,102);
-  x.fillStyle='#fff';x.fillRect(20,300,216,60);x.fillStyle='#c62828';x.font='700 32px "Noto Sans JP",sans-serif';x.fillText('おまちください',128,344,200);
+  const c=cv(256,420),x=c.getContext('2d');x.fillStyle='#f1c40f';x.fillRect(0,0,256,420);x.fillStyle='#111';x.textAlign='center';x.font='700 38px "Noto Sans JP",sans-serif';x.fillText('おして',128,44);x.fillText('ください',128,86);
+  x.fillStyle='#fff';x.fillRect(20,296,216,56);x.fillStyle='#c62828';x.font='700 32px "Noto Sans JP",sans-serif';x.fillText('おまちください',128,336,200);
   add(bx,new THREE.PlaneGeometry(.155,.255),new THREE.MeshStandardMaterial({map:tex(c),roughness:.45}),0,0,.0435);
-  const btn=add(bx,new THREE.CylinderGeometry(.05,.054,.025,48),new THREE.MeshPhysicalMaterial({color:0xd62828,roughness:.25,clearcoat:1}),0,.03,.055);btn.rotation.x=Math.PI/2;
-  reg(L,'wait',dotLamp(bx,0,-.085,.0445,.016,'red'));for(const yy of[.12,-.12])strap(parent,y+yy,pr-.004);return bx;}
+  const btn=add(bx,new THREE.CylinderGeometry(.05,.054,.025,48),new THREE.MeshPhysicalMaterial({color:0xd62828,roughness:.25,clearcoat:1}),0,.012,.055);btn.rotation.x=Math.PI/2;
+  reg(L,'wait',dotLamp(bx,0,-.108,.0445,.014,'red'));for(const yy of[.12,-.12])strap(parent,y+yy,pr-.004);return bx;}
 function tramHead(parent,L,{x=0,y=0,z=0,prefix=''}={}){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
   housing(g,.46,.84,.16,.07,HG);hw(g,.46,.84,.16);reg(L,prefix+'stop',makeLamp(g,0,.22,.08,.15,'red',xTexture(),{hood:.3,gap:1.5}));
   [['left',-.13],['straight',0],['right',.13]].forEach(([k,lx])=>reg(L,prefix+k,makeLamp(g,lx,-.22,.08,.062,'yellow',arrowTexture(k),{hood:.045,gap:1.9})));

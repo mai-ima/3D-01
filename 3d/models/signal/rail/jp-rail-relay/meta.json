@@ -120,7 +120,7 @@
    "lit": "#f4f8ff"
   }
  ],
- "tris": 59148,
+ "tris": 59316,
  "size": [
   0.8,
   4.15,
@@ -129,5 +129,5 @@
  "dir": "signal/rail/jp-rail-relay",
  "file": "signal/rail/jp-rail-relay/model.glb",
  "thumb": "signal/rail/jp-rail-relay/thumb.jpg",
- "bytes": 369880
+ "bytes": 2044884
 }

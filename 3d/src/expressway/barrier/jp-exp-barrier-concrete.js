@@ -11,7 +11,7 @@ export default {id:'jp-exp-barrier-concrete',name:'コンクリート壁(中央�
   dims:'長さ 3mのブロック×3・高さ 0.8〜1.1m・底幅 0.4〜0.62m(代表値。型ごとの高さは国の資料に数値がなく推定)',focus:[0,.9,0],view:[3.4,.3,7.5],
   options:[optChoice('profile','断面の型',[['f','F型'],['single','単スロープ型'],['florida','フロリダ型'],['vertical','直壁型']],'f'),
     optChoice('top','上部の付属物',[['off','なし'],['glare','防眩板'],['mesh','金網(落下防止)']],'off')],
-  build(){const root=new THREE.Group();const conc=concreteMat('#b7b5ad',0,[1,1]);
+  build(){const root=new THREE.Group();const conc=concreteMat('#bbbbba',0,[1,1]);
     const green=new THREE.MeshStandardMaterial({color:0x2f5d45,roughness:.6});const meshM=new THREE.MeshStandardMaterial({map:meshTex(),transparent:true,side:THREE.DoubleSide,roughness:.6,alphaTest:.2});
     for(const k of Object.keys(P)){const o=opt(root,'profile',k);const sh=new THREE.Shape(P[k].map(([x,y])=>new THREE.Vector2(x,y)));
       for(let i=0;i<3;i++){const g=new THREE.ExtrudeGeometry(sh,{depth:2.98,bevelEnabled:false});g.translate(0,0,-1.49);add(o,g,conc,0,0,(i-1)*3);}

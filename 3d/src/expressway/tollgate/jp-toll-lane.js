@@ -15,7 +15,7 @@ export default {id:'jp-toll-lane',name:'料金所レーン(ETC・一般)',
     optChoice('antenna','ETCアンテナ',[['canopy','屋根下'],['island','島の支柱'],['off','なし']],'canopy'),
     optToggle('speed','速度表示(20km/h以下)','on'),optToggle('name','地名板','on'),optToggle('blue','路面の青い標示','on')],
   build(){const root=new THREE.Group(),L={};const hw=1.6;
-    const conc=concreteMat('#b7b5ad',0,[1,1]);
+    const conc=concreteMat('#bbbbba',0,[1,1]);
     /* 路面(料金所はコンクリート舗装) */
     /* ブース島(左右) */
     for(const sx of[-1,1]){const x=sx*(hw+.5);add(root,new THREE.BoxGeometry(1,.22,6),conc,x,.11,0);
@@ -42,9 +42,9 @@ export default {id:'jp-toll-lane',name:'料金所レーン(ETC・一般)',
     add(fl,roundBox(6.2,1.0,1.5,.05,.012),EXM.canopy,0,4.5,0);add(fl,new THREE.BoxGeometry(6.4,.1,1.7),EXM.canopyDark,0,4.0,0);
     add(fl,new THREE.BoxGeometry(6.4,.08,1.7),EXM.canopyDark,0,5.03,0);
     const ar=opt(root,'canopy','arch');
-    for(const sx of[-1,1]){const x=sx*1.95;add(ar,new THREE.CylinderGeometry(.17,.19,3.55,28),EXM.creamWhite,x,3.55/2,0);
+    for(const sx of[-1,1]){const x=sx*2.75;add(ar,new THREE.CylinderGeometry(.17,.19,3.55,28),EXM.creamWhite,x,3.55/2,0);
       const t=add(ar,new THREE.TorusGeometry(.8,.17,18,24,Math.PI/2),EXM.creamWhite,x-sx*.8,3.55,0);t.rotation.z=sx<0?Math.PI/2:0;}
-    add(ar,roundBox(3.7,1.0,1.5,.06,.012),EXM.canopyDark,0,4.5,0);
+    add(ar,roundBox(4.0,1.0,1.5,.06,.012),EXM.canopyDark,0,4.5,0);
     /* 表示板(レーン種別)。背面から光る */
     const bd=new THREE.BoxGeometry(1.72,.64,.1);
     for(const k of['etc','etcPlain','mix','gen']){const o=opt(root,'lane',k);add(o,roundBox(1.82,.74,.12,.03,.008),EXM.canopyDark,0,4.5,.74);

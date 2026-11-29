@@ -84,7 +84,7 @@ function mastArm(parent,H,armY,armL){
 /* lamps */
 function domeLens(R,depth,seg=96){const pts=[];for(let i=0;i<=14;i++){const r=R*i/14;pts.push(new THREE.Vector2(r,depth*(1-(r/R)**2)));}
   const g=new THREE.LatheGeometry(pts,seg);g.rotateX(Math.PI/2);const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/(2*R)+.5,p.getY(i)/(2*R)+.5);return g;}
-function lensMaterial(dark,emissive,map){return new THREE.MeshPhysicalMaterial({color:dark,roughness:.16,clearcoat:1,clearcoatRoughness:.05,emissive,emissiveMap:map,emissiveIntensity:0,side:THREE.DoubleSide});}
+function lensMaterial(dark,emissive,map){return new THREE.MeshPhysicalMaterial({color:dark,roughness:.16,clearcoat:1,clearcoatRoughness:.16,emissive,emissiveMap:map,emissiveIntensity:0,side:THREE.DoubleSide});}
 const COL={orange:{dark:0x2e1a02,e:0xff7a00,hex:'#ff8a1a'},white:{dark:0x1c1f22,e:0xf4f8ff,hex:'#f4f8ff'},red:{dark:0x2a0606,e:0xff2a18,hex:'#ff4332'},yellow:{dark:0x2e1f02,e:0xffa800,hex:'#ffbd14'},green:{dark:0x02221a,e:0x00e6a2,hex:'#18d9a0'},blue:{dark:0x021c2e,e:0x1f9bff,hex:'#2aa6ff'},purple:{dark:0x14062e,e:0x9a5cff,hex:'#a574ff'}};
 const allLamps=[];
 function fresnelTexture(){const c=cv(512,512),g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,512,512);
@@ -103,7 +103,11 @@ function makeLamp(parent,x,y,z,R,color,map,{hood=.28,gap=1.5,round=true,hoodMat=
   if(swappable){const bg=new THREE.Group();bg.name='opt_lens_bulb';g.add(bg);                   // 電球式(フレネルレンズ)
     matB=lensMaterial(c.dark,c.e,FRES);matB.roughness=.28;lensB=add(bg,domeLens(R,.032,96),matB);}
   if(hood>0){const hg=new THREE.CylinderGeometry(R+.034,R+.034,hood,80,1,true,gap/2,Math.PI*2-gap);hg.rotateX(Math.PI/2);hg.translate(0,0,hood/2);add(g,hg,hoodMat);
-    const tor=add(g,new THREE.TorusGeometry(R+.034,.0055,10,80,Math.PI*2-gap),hoodMat,0,0,hood);tor.rotation.z=gap/2-Math.PI/2;
+    // 縁の巻き(両面の外へはみ出す太さにして、面が重なってちらつくのを避ける)
+    const tor=add(g,new THREE.TorusGeometry(R+.0315,.0048,10,80,Math.PI*2-gap),hoodMat,0,0,hood);tor.rotation.z=gap/2-Math.PI/2;
+    // 切り欠き(庇の下側)の端面を板で塞ぎ、厚みゼロの刃のように見えないようにする
+    for(const sd of[0,1]){const th=(sd?Math.PI*2-gap/2:gap/2)-Math.PI/2;const ca=Math.cos(th),sa=Math.sin(th);
+      const e=add(g,new THREE.BoxGeometry(.005,.005,hood),hoodMat,ca*(R+.0315),sa*(R+.0315),hood/2);e.rotation.z=th;e.scale.set(1,1,1);}
     const ig=new THREE.CylinderGeometry(R+.029,R+.029,hood-.01,64,1,true,gap/2,Math.PI*2-gap);ig.rotateX(Math.PI/2);ig.translate(0,0,hood/2);add(g,ig,new THREE.MeshStandardMaterial({color:0x020202,roughness:1,side:THREE.DoubleSide}));}
   let glow=null;if(config.sprites){glow=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:c.e,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));
   glow.scale.setScalar(R*9);glow.position.z=.07;glow.userData.noShadow=true;g.add(glow);}
@@ -121,11 +125,9 @@ export function bikeTexture(){const c=cv(256,256),g=c.getContext('2d');g.fillSty
   g.lineWidth=12;for(const x of[70,186]){g.beginPath();g.arc(x,176,38,0,7);g.stroke();}
   g.lineWidth=11;g.beginPath();g.moveTo(70,176);g.lineTo(108,110);g.lineTo(160,110);g.lineTo(186,176);g.moveTo(108,110);g.lineTo(128,176);g.lineTo(70,176);g.moveTo(160,110);g.lineTo(150,84);g.lineTo(176,84);g.moveTo(100,100);g.lineTo(118,100);g.stroke();return tex(c);}
 /* weathering: streaks + soot used as colour map on painted parts */
-export function dirtTexture(){const c=cv(512,512),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,512,512);
-  for(let i=0;i<70;i++){const x=Math.random()*512,w=2+Math.random()*9,l=80+Math.random()*380,y=Math.random()*200;const gr=g.createLinearGradient(0,y,0,y+l);const a=.04+Math.random()*.09;
-    gr.addColorStop(0,'rgba(60,50,40,0)');gr.addColorStop(.3,`rgba(60,50,40,${a})`);gr.addColorStop(1,'rgba(60,50,40,0)');g.fillStyle=gr;g.fillRect(x,y,w,l);}
-  for(let i=0;i<9000;i++){g.fillStyle=`rgba(${Math.random()<.5?'0,0,0':'255,255,255'},${Math.random()*.05})`;g.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*2,1+Math.random()*2);}
-  const bt=g.createLinearGradient(0,380,0,512);bt.addColorStop(0,'rgba(40,34,28,0)');bt.addColorStop(1,'rgba(40,34,28,.28)');g.fillStyle=bt;g.fillRect(0,380,512,132);
+export function dirtTexture(){const c=cv(256,256),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,256,256);
+  /* 塗装のごく細かい粒(汚れ・筋は付けない) */
+  for(let i=0;i<5000;i++){g.fillStyle=`rgba(${Math.random()<.5?'0,0,0':'255,255,255'},${Math.random()*.035})`;g.fillRect(Math.random()*256,Math.random()*256,1,1);}
   return tex(c,{rep:[1,1]});}
 const DIRT=dirtTexture();for(const k of['hous','housD','galv','hood'])MAT[k].map=DIRT;
 export {FRES,DIRT,THREE,cv,tex,grain,LED,GLOW,MAT,COL,allLamps,rrShape,roundBox,add,rod,bolt,pole,mastArm,domeLens,lensMaterial,makeLamp,housing,arrowTexture,pedTexture,noiseCanvas};

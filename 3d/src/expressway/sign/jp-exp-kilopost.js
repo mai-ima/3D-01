@@ -9,6 +9,6 @@ export default {id:'jp-exp-kilopost',name:'距離標(キロポスト)',
   build(){const root=new THREE.Group();const zinc=RM.zinc;
     const faces={k100:tx('#f4f4ee',EXC.green,'245','.3km'),k1000:tx(EXC.green,'#fff','245','km')};
     const po=opt(root,'mount','post');add(po,new THREE.BoxGeometry(.07,1.05,.07),RM.white,0,.525,0);add(po,new THREE.BoxGeometry(.08,.06,.08),RM.white,0,1.05,0);add(po,new THREE.CylinderGeometry(.06,.06,.015,20),zinc,0,.008,0);
-    const wl=opt(root,'mount','wall');add(wl,new THREE.BoxGeometry(.9,.9,.4),concreteMat('#b7b5ad',0,[1,1]),0,.45,-.21);
+    const wl=opt(root,'mount','wall');add(wl,new THREE.BoxGeometry(.9,.9,.4),concreteMat('#bbbbba',0,[1,1]),0,.45,-.21);
     for(const m of['post','wall']){const mo=m==='post'?po:wl;for(const k of Object.keys(faces)){const o=opt(mo,'kind',k);signBoard(o,.2,.28,faces[k],0,m==='post'?.86:.62,m==='post'?.039:-.005,.02);}}
     return {root,lamps:{}};}};

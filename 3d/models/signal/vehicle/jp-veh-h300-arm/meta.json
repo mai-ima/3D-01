@@ -162,7 +162,7 @@
    "lit": "#ff2a18"
   }
  ],
- "tris": 39568,
+ "tris": 39640,
  "size": [
   4.05,
   6.28,
@@ -171,5 +171,5 @@
  "dir": "signal/vehicle/jp-veh-h300-arm",
  "file": "signal/vehicle/jp-veh-h300-arm/model.glb",
  "thumb": "signal/vehicle/jp-veh-h300-arm/thumb.jpg",
- "bytes": 629884
+ "bytes": 1721276
 }

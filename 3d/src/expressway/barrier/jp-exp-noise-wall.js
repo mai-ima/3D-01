@@ -7,7 +7,7 @@ export default {id:'jp-exp-noise-wall',name:'遮音壁',
   options:[optChoice('panel','遮音板',[['metal','金属(吸音)'],['clear','透明板'],['mix','下部コンクリート+上部透明']],'metal'),optToggle('cap','上端の曲がり(先端改良型)')],
   build(){const root=new THREE.Group();const H=3.0,N=5,span=2;const steel=new THREE.MeshStandardMaterial({color:0x7c8489,roughness:.55,metalness:.7});
     const clear=new THREE.MeshPhysicalMaterial({color:0xcfe0e4,roughness:.06,transmission:0,transparent:true,opacity:.35,clearcoat:1,side:THREE.DoubleSide});
-    const conc=concreteMat('#b7b5ad',0,[1,1]);const mm=new THREE.MeshStandardMaterial({map:metal(),roughness:.5,metalness:.4});
+    const conc=concreteMat('#bbbbba',0,[1,1]);const mm=new THREE.MeshStandardMaterial({map:metal(),roughness:.5,metalness:.4});
     // 支柱は H 形鋼(200×200・フランジとウェブ)。足元に基礎のコンクリート、ベースプレートとアンカーボルト、遮音板を留めるボルト
     for(let i=0;i<=N;i++){const z=-N*span/2+i*span;add(root,new THREE.BoxGeometry(.012,H,.2),steel,0,H/2,z);   // ウェブ
       for(const sz of[-1,1])add(root,new THREE.BoxGeometry(.2,H,.012),steel,0,H/2,z+sz*.094);   // フランジ(2枚)

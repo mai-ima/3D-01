@@ -9,8 +9,8 @@ export default {id:'jp-roadway-national',name:'一般国道(2車線)',
     optChoice('side','路側の形',[['off','舗装のみ'],['curb','縁石と側溝'],['guard','ガードレール']],'off')],
   build(){const root=new THREE.Group();verge(root,-2,0);pave(root,0,W);
     line(root,SH,.15,'solid');line(root,W-SH,.15,'solid');
-    line(opt(root,'center','dash'),W/2,.15,[5,5]);line(opt(root,'center','yellow'),W/2,.15,'solid',PAINT.yellow);
-    const d=opt(root,'center','double');line(d,W/2-.1,.15,'solid',PAINT.yellow);line(d,W/2+.1,.15,'solid',PAINT.yellow);
+    line(opt(root,'center','dash'),W/2,.15,[5,5]);line(opt(root,'center','yellow'),W/2,.20,'solid',PAINT.yellow);
+    const d=opt(root,'center','double');line(d,W/2-.15,.15,'solid',PAINT.yellow);line(d,W/2+.15,.15,'solid',PAINT.yellow);
     const c=opt(root,'side','curb');curb(c,0,-1);curb(c,W,1);
     const g=opt(root,'side','guard');guardrail(g,-.15);guardrail(g,W+.15);for(const z of[-5,5]){delineator(g,-.15,'white');delineator(g,W+.15,'white');}
     return {root,lamps:{}};}};

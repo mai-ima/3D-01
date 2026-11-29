@@ -37,7 +37,7 @@ function fbm(n,oct=5,seed=7){let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2
       out[y*n+x]+=amp*(a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy);}}tot+=amp;amp*=.5;}
   for(let i=0;i<out.length;i++)out[i]/=tot;return out;}
 /** 打放しコンクリート: 色むら・小さな気泡・型枠の継ぎ目・セパレーター穴(Pコンの穴)・凹凸(法線マップ)つき。新品の状態(汚れ・経年劣化は描かない) */
-export function concreteMat(base='#b9b8b2',n=26000,rep=[1,1],{formwork=true}={}){const N=512,h=fbm(N,5,11),tint=fbm(N,3,29);
+export function concreteMat(base='#bdbdbb',n=26000,rep=[1,1],{formwork=true}={}){const N=512,h=fbm(N,5,11),tint=fbm(N,3,29);
   const c=cv(N,N),g=c.getContext('2d'),im=g.createImageData(N,N),d=im.data;const b=new THREE.Color(base);
   for(let i=0;i<N*N;i++){const v=.86+tint[i]*.22+(h[i]-.5)*.16;d[i*4]=Math.min(255,b.r*255*v);d[i*4+1]=Math.min(255,b.g*255*v);d[i*4+2]=Math.min(255,b.b*255*v);d[i*4+3]=255;}
   g.putImageData(im,0,0);

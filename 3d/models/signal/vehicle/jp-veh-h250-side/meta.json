@@ -147,7 +147,7 @@
    "lit": "#ff2a18"
   }
  ],
- "tris": 33942,
+ "tris": 34014,
  "size": [
   2.01,
   5.99,
@@ -156,5 +156,5 @@
  "dir": "signal/vehicle/jp-veh-h250-side",
  "file": "signal/vehicle/jp-veh-h250-side/model.glb",
  "thumb": "signal/vehicle/jp-veh-h250-side/thumb.jpg",
- "bytes": 527716
+ "bytes": 1567176
 }

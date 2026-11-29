@@ -118,7 +118,7 @@
    "lit": "#00e6a2"
   }
  ],
- "tris": 28292,
+ "tris": 28388,
  "size": [
   1.39,
   5.49,
@@ -127,5 +127,5 @@
  "dir": "signal/tram/jp-tram-symbol",
  "file": "signal/tram/jp-tram-symbol/model.glb",
  "thumb": "signal/tram/jp-tram-symbol/thumb.jpg",
- "bytes": 283184
+ "bytes": 930624
 }

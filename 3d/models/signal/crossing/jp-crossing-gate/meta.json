@@ -74,14 +74,14 @@
    "lit": "#ff2a18"
   }
  ],
- "tris": 9418,
+ "tris": 9770,
  "size": [
-  5.27,
+  5.45,
   1.5,
   0.55
  ],
  "dir": "signal/crossing/jp-crossing-gate",
  "file": "signal/crossing/jp-crossing-gate/model.glb",
  "thumb": "signal/crossing/jp-crossing-gate/thumb.jpg",
- "bytes": 158400
+ "bytes": 447896
 }

@@ -6,11 +6,13 @@ export default {id:'jp-exp-light-pole',name:'道路照明ポール(高速道路)
   dims:'ポール高 約10m・アーム長 約2.0m・灯具 約0.9×0.4m(代表値)',focus:[0,9,0],view:[4,.1,14],night:'on',states:ST,cycle:[{s:'on',d:8},{s:'off',d:4}],
   options:[optChoice('type','形式',[['single','片持ち(1灯)'],['double','双頭(2灯)']],'single')],
   build(){const root=new THREE.Group(),L={};const H=10;const zinc=RM.zincDull;
-    add(root,new THREE.CylinderGeometry(.085,.17,H,8),zinc,0,H/2,0);add(root,new THREE.CylinderGeometry(.24,.24,.04,8),zinc,0,.02,0);add(root,new THREE.CylinderGeometry(.19,.24,.4,8),zinc,0,.24,0);
+    // 8角柱は1つの平面が+Z(正面)を向くよう22.5°回す(頂点が正面に来ると点検口が柱の中に埋まる)
+    for(const [g,y] of[[new THREE.CylinderGeometry(.085,.17,H,8),H/2],[new THREE.CylinderGeometry(.24,.24,.04,8),.02],[new THREE.CylinderGeometry(.19,.24,.4,8),.24]]){g.rotateY(Math.PI/8);add(root,g,zinc,0,y,0);}
+    const apo=y=>(.17-(.17-.085)*y/H)*Math.cos(Math.PI/8);   // 高さyでの正面の平面までの距離
     // 柱の細部: 根元のボルト・ナット(8本)、点検口(ハンドホール)の扉とビス、継ぎ目の溶接の盛り上がり、アースの端子
     for(let k=0;k<8;k++){const a=k*Math.PI/4+Math.PI/8;const nut=add(root,new THREE.CylinderGeometry(.022,.022,.03,6),RM.zinc,Math.cos(a)*.215,.055,Math.sin(a)*.215);add(root,new THREE.CylinderGeometry(.008,.008,.09,10),RM.zinc,Math.cos(a)*.215,.1,Math.sin(a)*.215);}
-    {const d=add(root,roundBox(.13,.42,.012,.02,.004),RM.zinc,0,.95,.119);for(const sx of[-.045,.045])for(const sy of[-.17,.17])bolt(root,sx,.95+sy,.127,.008);
-     add(root,roundBox(.04,.05,.01,.005,.002),RM.zinc,0,1.3,.1);}
+    {const zf=apo(.95)+.005;const d=add(root,roundBox(.13,.42,.012,.02,.004),RM.zinc,0,.95,zf);for(const sx of[-.045,.045])for(const sy of[-.17,.17])bolt(root,sx,.95+sy,zf+.008,.008);
+     add(root,roundBox(.04,.05,.01,.005,.002),RM.zinc,0,1.3,apo(1.3)+.004);}
     for(const y of[3.3,6.6])add(root,new THREE.TorusGeometry(.14-y*.0073+.045,.007,10,48),zinc,0,y,0).rotation.x=Math.PI/2;
     const arm=(g,s,key)=>{bar(g,[0,H-.35,0],[s*1.2,H+.35,0],.045,zinc);bar(g,[s*1.1,H+.3,0],[s*2.0,H+.4,0],.04,zinc);const lg=new THREE.Group();lg.position.set(s*2.0,H+.37,0);g.add(lg);
       add(lg,roundBox(.9,.12,.42,.05,.01),RM.zincDull,0,.0,0);

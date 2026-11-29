@@ -241,7 +241,7 @@
    "lit": "#ff2a18"
   }
  ],
- "tris": 45214,
+ "tris": 45310,
  "size": [
   1.6,
   4.5,
@@ -250,5 +250,5 @@
  "dir": "signal/crossing/jp-crossing-alarm",
  "file": "signal/crossing/jp-crossing-alarm/model.glb",
  "thumb": "signal/crossing/jp-crossing-alarm/thumb.jpg",
- "bytes": 449860
+ "bytes": 2030408
 }

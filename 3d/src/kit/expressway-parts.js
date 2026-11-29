@@ -41,9 +41,10 @@ export const redWhite=(i)=>i%2?RM.white:RM.red;
 export {deg,concreteMat};
 
 /* ---------- 案内標識の文字面(緑地・白文字) ---------- */
-export const PX=240;   // 1m あたりの画像の画素数
+export const PX=240;   // 論理解像度(描画コードの座標系)
+export const SS=1.5;   // 実際の画像は論理の1.5倍(360px/m)で作り、近くで見ても文字がぼやけないようにする
 /** 緑地の案内板の画像。draw(g,w,h) で文字や矢印を描く。縁は白 */
-export function greenFace(wm,hm,draw,{bg=EXC.green,border=true}={}){return canvasTex(Math.round(wm*PX),Math.round(hm*PX),(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle=bg;g.beginPath();g.roundRect(12,12,w-24,h-24,16);g.fill();
+export function greenFace(wm,hm,draw,{bg=EXC.green,border=true}={}){return canvasTex(Math.round(wm*PX*SS),Math.round(hm*PX*SS),(g,w0,h0)=>{g.scale(SS,SS);const w=w0/SS,h=h0/SS;g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle=bg;g.beginPath();g.roundRect(12,12,w-24,h-24,16);g.fill();
   if(border){g.strokeStyle='#fff';g.lineWidth=6;g.beginPath();g.roundRect(24,24,w-48,h-48,10);g.stroke();}
   g.fillStyle='#fff';g.textBaseline='middle';draw(g,w,h);});}
 export const txt=(g,s,x,y,size,{align='left',maxW,weight=700}={})=>{g.textAlign=align;g.font=`${weight} ${size}px ${FONT}`;g.fillText(s,x,y,maxW);};

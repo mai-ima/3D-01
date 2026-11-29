@@ -162,7 +162,7 @@
    "lit": "#00e6a2"
   }
  ],
- "tris": 33648,
+ "tris": 33720,
  "size": [
   1.57,
   6.09,
@@ -171,5 +171,5 @@
  "dir": "signal/vehicle/jp-veh-v-snow",
  "file": "signal/vehicle/jp-veh-v-snow/model.glb",
  "thumb": "signal/vehicle/jp-veh-v-snow/thumb.jpg",
- "bytes": 536536
+ "bytes": 1548304
 }

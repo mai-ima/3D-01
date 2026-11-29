@@ -4,7 +4,7 @@ function longArrow(dir){const c=cv(512,192),g=c.getContext('2d');g.fillStyle='#0
   g.beginPath();g.moveTo(-230,0);g.lineTo(-110,-78);g.lineTo(-110,-30);g.lineTo(230,-30);g.lineTo(230,30);g.lineTo(-110,30);g.lineTo(-110,78);g.closePath();g.fill();return tex(c);}
 function planeLamp(parent,x,y,z,w,h,color,map){const c=COL[color];const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);const mat=lensMaterial(0x1a0710,c.e,map);mat.clearcoat=.3;mat.roughness=.35;
   const lens=add(g,new THREE.PlaneGeometry(w,h),mat,0,0,.002);const L={g,mat,glow:null,lens,v:0,t:0,color:c,key:null};allLamps.push(L);return L;}
-function xBoard(parent,y){const cb=new THREE.Group();cb.position.set(0,y,.1);parent.add(cb);const len=1.4,n=7,sg=len/n,wd=.2;
+function xBoard(parent,y){const cb=new THREE.Group();cb.position.set(0,y,.1);parent.add(cb);const len=1.3,n=7,sg=len/n,wd=.2;
   for(const s of[1,-1]){const b=new THREE.Group();b.rotation.z=s*.64;b.position.z=s>0?0:.012;cb.add(b);for(let i=0;i<n;i++)add(b,new THREE.BoxGeometry(sg,wd,.012),i%2?MAT.black:MAT.yel,(i-(n-1)/2)*sg,0,0);}  // 端が黄・中央が黒の縞
   for(const [dx,dy] of[[-.05,.03],[.05,-.03]])bolt(cb,dx,dy,.03,.012);}
 function roundLamp(parent,L,key,x,y){const g=new THREE.Group();g.position.set(x,y,.1);parent.add(g);
@@ -23,7 +23,7 @@ export default {id:'jp-crossing-alarm',name:'踏切警報機(丸形警報灯・�
   build(){const root=new THREE.Group(),L={};const H=3.9,r=.07;
     for(let i=0;i<Math.floor(H/.22);i++)add(root,new THREE.CylinderGeometry(r+.0015,r+.0015,.22,56,1,true),i%2?MAT.yel:MAT.black,0,.11+i*.22,0);       // 黄黒の縞(下から黒)
     add(root,new THREE.CylinderGeometry(r*1.9,r*1.9,.03,56),MAT.galv,0,.015,0);add(root,new THREE.CylinderGeometry(r*1.12,r*1.12,.14,40),MAT.black,0,H+.07,0);add(root,new THREE.CylinderGeometry(r*1.12,r*1.12,.015,40),MAT.steel,0,H,0);   // 黒い円筒キャップ
-    xBoard(root,3.3);
+    xBoard(root,3.42);   // 警報灯のひさし(上端2.88m)に×字の下端が掛からない高さ
     roundLamp(root,L,'l1',-.52,2.62);roundLamp(root,L,'l2',.52,2.62);
     const l2o=opt(root,'lamps2','on');roundLamp(l2o,L,'l3',-.52,2.05);roundLamp(l2o,L,'l4',.52,2.05);
     const dg=opt(root,'dir','on');const bx=new THREE.Group();bx.position.set(0,1.62,.17);dg.add(bx);add(bx,roundBox(.56,.5,.16,.025,.006),MAT.black);
@@ -31,7 +31,7 @@ export default {id:'jp-crossing-alarm',name:'踏切警報機(丸形警報灯・�
     reg(L,'dirR',planeLamp(bx,0,.12,.082,.4,.15,'red',longArrow('right')));reg(L,'dirL',planeLamp(bx,0,-.12,.082,.4,.15,'red',longArrow('left')));rod(dg,[0,1.62,.02],[0,1.62,.11],.03,MAT.black);
     const sg=opt(root,'signs','on');add(sg,new THREE.BoxGeometry(.54,.28,.012),MAT.black,0,1.2,.1);add(sg,new THREE.PlaneGeometry(.52,.26),sign('踏切注意'),0,1.2,.107);
     add(sg,new THREE.BoxGeometry(.54,.16,.012),MAT.black,0,.95,.1);add(sg,new THREE.PlaneGeometry(.52,.14),sign('カメラ監視中',{bg:'#f4f4f0',fg:'#b3161b',w:.52,h:.14,font:62}),0,.95,.107);
-    const hn=opt(root,'horn','on');const hh=new THREE.Group();hh.position.set(0,3.62,.12);hn.add(hh);const cone=add(hh,new THREE.CylinderGeometry(.14,.04,.22,32),MAT.white);cone.rotation.x=Math.PI/2;cone.position.z=.08;add(hh,new THREE.CylinderGeometry(.05,.05,.12,20),MAT.galv,0,0,-.04).rotation.x=Math.PI/2;
+    const hn=opt(root,'horn','on');const hh=new THREE.Group();hh.position.set(0,3.78,.0);hn.add(hh);const cone=add(hh,new THREE.CylinderGeometry(.14,.04,.22,32),MAT.white);cone.rotation.x=Math.PI/2;cone.position.z=.08;add(hh,new THREE.CylinderGeometry(.05,.05,.12,20),MAT.galv,0,0,-.04).rotation.x=Math.PI/2;
     const em=opt(root,'emergency','on');const eb=new THREE.Group();eb.position.set(0,.62,.15);em.add(eb);add(eb,roundBox(.26,.36,.14,.02,.005),new THREE.MeshStandardMaterial({color:0xd9d2bd,roughness:.6}));
     reg(L,'em',dotLamp(eb,0,-.08,.072,.04,'red'));add(eb,new THREE.PlaneGeometry(.2,.12),sign('非常ボタン',{bg:'#f4f4f0',fg:'#b3161b',w:.2,h:.12,font:56}),0,.09,.072);
     const spo=opt(root,'sp','on');add(spo,roundBox(.22,.14,.22,.03,.006),MAT.black,0,H+.34,0);reg(L,'sp',cylLamp(spo,0,H+.51,0,.07,.13,'red'));add(spo,new THREE.CylinderGeometry(.09,.09,.02,32),MAT.black,0,H+.595,0);
