@@ -10,14 +10,13 @@ export default {id:'jp-exp-wire-rope',name:'ワイヤロープ式防護柵',
     for(let i=0;i<=N*1;i++){const z=-7.5+i*3;add(root,new THREE.CylinderGeometry(.0446,.0446,1.1,20),RM.zinc,0,.55,z);add(root,new THREE.CylinderGeometry(.052,.052,.09,20),RM.zinc,0,1.1,z);
       add(root,new THREE.CylinderGeometry(.057,.057,.18,20),RM.zincDull,0,.09,z);add(root,new THREE.BoxGeometry(.012,.12,.012),RM.reflOrange,.0,.0,z).visible=false;}
     for(const [k,ys] of Object.entries(Y)){const o=opt(root,'ropes',k);for(const y of ys){const r=add(o,new THREE.CylinderGeometry(.009,.009,15,10),rope,.0,y,0);r.rotation.x=Math.PI/2;
-      for(let i=0;i<=N;i++)add(o,new THREE.BoxGeometry(.03,.034,.03),RM.zincDull,.045,y,-7.5+i*3);}}
-    // 端末: 基礎ブロックから立ち上がる端末支柱と、ロープの端末金具(ターンバックル・クレビス)・アンカーボルト
+      for(let i=0;i<=N;i++){add(o,new THREE.BoxGeometry(.03,.034,.03),RM.zincDull,.045,y,-7.5+i*3);add(o,new THREE.BoxGeometry(.035,.03,.045),RM.zincDull,.0,y,-7.5+i*3+.03);}   // 支柱ごとのクリップ
+        for(const sz of[-1,1]){const z=sz*7.9;add(o,new THREE.CylinderGeometry(.014,.014,.16,12),RM.zincDull,0,y,z-sz*.1).rotation.x=Math.PI/2;add(o,new THREE.BoxGeometry(.05,.04,.05),RM.zinc,.0,y,z);}}}   // ロープの端末金具(ターンバックル・クレビス)
+    // 端末: 基礎ブロックから立ち上がる端末支柱とアンカーボルト
     for(const sz of[-1,1]){const z=sz*7.9;add(root,new THREE.CylinderGeometry(.05,.05,1.1,20),RM.zinc,0,.95,z);
-      for(const y of[.55,.76,.97]){add(root,new THREE.CylinderGeometry(.014,.014,.16,12),RM.zincDull,0,y,z-sz*.1).rotation.x=Math.PI/2;add(root,roundBox(.05,.04,.05,.006,.002),RM.zinc,.0,y,z);}
       for(const dx of[-.22,.22])for(const dz of[-.45,.45])add(root,new THREE.CylinderGeometry(.012,.012,.07,10),RM.zinc,dx,.43,z+dz);}
-    // ロープ支柱の細部: 根元のスリーブの継ぎ目、ロープを留める金具(クリップ)、頭のキャップ
-    for(let i=0;i<=N;i++){const z=-7.5+i*3;add(root,new THREE.TorusGeometry(.058,.006,8,28),RM.zincDull,0,.18,z).rotation.x=Math.PI/2;
-      for(const y of[.55,.76,.97])add(root,roundBox(.035,.03,.045,.004,.002),RM.zincDull,.0,y,z+.03);}
+    // ロープ支柱の細部: 根元のスリーブの継ぎ目
+    for(let i=0;i<=N;i++){const z=-7.5+i*3;add(root,new THREE.TorusGeometry(.058,.006,8,28),RM.zincDull,0,.18,z).rotation.x=Math.PI/2;}
     add(root,new THREE.BoxGeometry(.7,.4,1.2),conc,0,.2,-8.1);add(root,new THREE.BoxGeometry(.7,.4,1.2),conc,0,.2,8.1);                    // 端末の基礎
     for(const sz of[-1,1])add(root,new THREE.BoxGeometry(.06,.16,.012),RM.reflOrange,0,.82,sz*7.5);
     return {root,lamps:{}};}};

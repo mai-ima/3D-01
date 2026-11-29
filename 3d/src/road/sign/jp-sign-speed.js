@@ -14,5 +14,5 @@ export default {id:'jp-sign-speed',name:'規制標識 最高速度(円形)',
     clamp(root,2.55,.03025,.058);clamp(root,2.05,.03025,.058);
     const ax=opt(root,'aux','on');const a=new THREE.Group();a.position.set(0,1.88,.06);ax.add(a);
     const sh=polyShape([[-.28,.1],[.28,.1],[.28,-.1],[-.28,-.1]],.04);
-    plate(a,sh,.56,.2,canvasTex(512,184,(g2,W,H)=>{g2.fillStyle='#fff';g2.fillRect(0,0,W,H);g2.strokeStyle='#c3161c';g2.lineWidth=14;g2.strokeRect(7,7,W-14,H-14);g2.fillStyle='#c3161c';arrowPath(g2,W/2,H/2,W*.62,H*.46,270);arrowPath(g2,W/2,H/2,W*.62,H*.46,90);}),{});
+    plate(a,sh,.56,.2,canvasTex(512,184,(g2,W,H)=>{g2.fillStyle='#fff';g2.fillRect(0,0,W,H);g2.strokeStyle='#111';g2.lineWidth=12;g2.strokeRect(7,7,W-14,H-14);g2.fillStyle='#111';const hw=H*.3,x0=W*.14,x1=W*.86,my=H/2;g2.fillRect(x0+hw*.7,my-H*.05,x1-x0-hw*1.4,H*.1);g2.beginPath();g2.moveTo(x0,my);g2.lineTo(x0+hw,my-H*.22);g2.lineTo(x0+hw,my+H*.22);g2.fill();g2.beginPath();g2.moveTo(x1,my);g2.lineTo(x1-hw,my-H*.22);g2.lineTo(x1-hw,my+H*.22);g2.fill();}),{});
     clamp(ax,1.88,.03025,.056);return {root,lamps:{}};}};

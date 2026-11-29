@@ -14,6 +14,7 @@ const CHECK=()=>{const vw=innerWidth,vh=innerHeight,out=[];const vis=e=>{const r
   for(let i=0;i<ints.length;i++)for(let j=i+1;j<ints.length;j++){const a=ints[i],b=ints[j];if(a.contains(b)||b.contains(a))continue;    const clip=(e,R)=>{for(let q=e.parentElement;q;q=q.parentElement){const o=getComputedStyle(q).overflowY,ox=getComputedStyle(q).overflowX;if(o==='auto'||o==='scroll'||ox==='auto'||ox==='scroll'){const Q=q.getBoundingClientRect();return {left:Math.max(R.left,Q.left),right:Math.min(R.right,Q.right),top:Math.max(R.top,Q.top),bottom:Math.min(R.bottom,Q.bottom),width:Math.max(0,Math.min(R.right,Q.right)-Math.max(R.left,Q.left)),height:Math.max(0,Math.min(R.bottom,Q.bottom)-Math.max(R.top,Q.top))};}}return R;};   // スクロールする枠の中の部品は、枠からはみ出した部分(見えない部分)を除いて比べる
     const A=clip(a,a.getBoundingClientRect()),B=clip(b,b.getBoundingClientRect());
     const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);if(ix>6&&iy>6&&ix*iy>.25*Math.min(A.width*A.height,B.width*B.height))out.push(['操作部品が重なる',sel(a)+' × '+sel(b)]);}
+  for(const e of document.querySelectorAll('div,section,span')){if(!vis(e))continue;const o=getComputedStyle(e).overflowX;if((o==='hidden'||o==='clip')&&e.scrollWidth>e.clientWidth+3&&e.clientWidth>40&&!e.matches('#stage,#app,body'))out.push(['内容が隠れる(overflow:hidden)',sel(e)+` (${e.scrollWidth}>${e.clientWidth})`]);}
   for(const e of document.querySelectorAll('body *')){if(!vis(e))continue;if(e.children.length===0&&(e.textContent||'').trim()){const fs=parseFloat(getComputedStyle(e).fontSize);if(fs<11)out.push(['文字が小さい(11px未満)',sel(e)+` ${fs}px`]);}}
   return [...new Map(out.map(o=>[o.join('|'),o])).values()];};
 (async()=>{const [dir='/tmp/mobile',W='390',H='844']=process.argv.slice(2);fs.mkdirSync(dir,{recursive:true});const b=await launch();const all=[];
@@ -23,7 +24,7 @@ const CHECK=()=>{const vw=innerWidth,vh=innerHeight,out=[];const vis=e=>{const r
     if(page==='all'){await run('category',()=>{document.getElementById('treeBtn')&&document.getElementById('treeBtn').click();});await run('category_closed',()=>{document.getElementById('treeBtn')&&document.getElementById('treeBtn').click();});
       await run('detail_signal',()=>__api.openModel('jp-veh-h300-arm'));}
     else await run('detail',()=>__api.select&&__api.select('jp-veh-h300-arm',true));
-    for(const t of['info','ctl','view'])await run('tab_'+t,`__api.setTab('${t}')`);
+    for(const t of(page==='all'?['info','ctrl','view']:['info','ctl','view']))await run('tab_'+t,`__api.setTab('${t}')`);
     await run('sheet_full',()=>__api.setSheet&&__api.setSheet(__api.snaps()[2]));await run('sheet_min',()=>__api.setSheet&&__api.setSheet(__api.snaps()[0]));
     if(page==='all'){await run('detail_vms',()=>{__api.setSheet&&__api.setSheet(__api.snaps()[1]);__api.openModel('jp-exp-vms');});await run('detail_road',()=>__api.openModel('jp-roadway-expressway'));}}
   await b.close();

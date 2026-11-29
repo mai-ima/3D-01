@@ -99,8 +99,9 @@ function buildRail(){const rail=$('rail');rail.innerHTML='';
 function openGroupOf(e){const g=document.querySelector(`.grp[data-k="${pathKey(e)}"]`);if(g&&g.dataset.open==='0'){g.dataset.open='1';g.querySelector('.gh').setAttribute('aria-expanded','true');closed.delete(pathKey(e));saveClosed();}}
 /* ---------- ライブラリ: 検索・ツリー・一覧 ---------- */
 let filterKey='',query='',sortBy='cat',view='grid';const treeClosed=new Set(JSON.parse(storeGet('treeClosed')||'[]'));
-function libList(){let l=catalog.filter(e=>(!filterKey||pathKey(e)===filterKey||pathKey(e).startsWith(filterKey+'/'))&&(!query||(e.name+' '+e.id+' '+(e.desc||'')).toLowerCase().includes(query)));
-  if(sortBy==='name')l=[...l].sort((a,b)=>a.name.localeCompare(b.name,'ja'));else if(sortBy==='tris')l=[...l].sort((a,b)=>b.tris-a.tris);return l;}
+function libList(){let l=catalog.filter(e=>(!filterKey||query||pathKey(e)===filterKey||pathKey(e).startsWith(filterKey+'/'))&&(!query||(e.name+' '+e.id+' '+(e.desc||'')).toLowerCase().includes(query)));
+  if(sortBy==='cat'||!sortBy){const o=order();l=[...l].sort((a,b)=>o.indexOf(pathKey(a))-o.indexOf(pathKey(b))||a.name.localeCompare(b.name,'ja'));}   // 分類順はカテゴリの定義順(ツリーと同じ)
+  else if(sortBy==='name')l=[...l].sort((a,b)=>a.name.localeCompare(b.name,'ja'));else if(sortBy==='tris')l=[...l].sort((a,b)=>b.tris-a.tris);return l;}
 function renderTree(){const t=$('tree');t.innerHTML='';const mkBtn=(cls,html,key,n)=>{const b=document.createElement('button');b.className=`tn ${cls}`+(filterKey===key?' sel':'');b.innerHTML=`${html}<span class="n">${n}</span>`;return b;};
   const all=mkBtn('top','<span>すべてのモデル</span>','',catalog.length);all.addEventListener('click',()=>{filterKey='';renderTree();renderGrid();$('app').classList.remove('tree-open');});t.appendChild(all);
   const tops=[...new Set(catalog.map(e=>e.path[0]))].sort((a,b)=>order().indexOf(a)-order().indexOf(b));
@@ -115,11 +116,11 @@ function renderGrid(){const l=libList(),g=$('grid');g.innerHTML='';$('gtitle').t
   for(const e of l){const b=document.createElement('button');b.className='card';b.innerHTML=`<div class="ph"><img loading="lazy" alt="" src="models/${e.thumb}"></div><div class="tx"><b>${e.name}</b><div class="meta"><span class="chip b">${catName(pathKey(e))}</span><span class="chip">${(e.tris/1000).toFixed(e.tris>99999?0:1)}k 三角形</span><span class="chip">${e.bytes<1048576*.95?Math.max(1,Math.round(e.bytes/1024))+'KB':(e.bytes/1048576).toFixed(1)+'MB'}</span></div></div>`;
     b.addEventListener('click',()=>openModel(e.id));g.appendChild(b);}}
 function showView(v){view=v;$('app').dataset.view=v;if(v==='grid'){try{history.replaceState(null,'',location.pathname+location.search);}catch{}controls.autoRotate=false;spin=false;toggleOn('tSpin',false);}}
-async function openModel(id){showView('detail');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));resize();await select(id,true);setTab('info');}
+async function openModel(id){try{if(LIB&&view==='grid')history.pushState({d:1},'','#'+id);}catch{}showView('detail');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));resize();await select(id,true);setTab('info');}
 function buildLibrary(){renderTree();renderGrid();
   $('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderGrid();});
   document.querySelectorAll('#sortSeg button').forEach(b=>b.addEventListener('click',()=>{sortBy=b.dataset.s;document.querySelectorAll('#sortSeg button').forEach(x=>x.classList.toggle('on',x===b));renderGrid();}));
-  $('back').addEventListener('click',()=>showView('grid'));$('treeBtn').addEventListener('click',()=>$('app').classList.toggle('tree-open'));}
+  $('back').addEventListener('click',()=>{if(history.state&&history.state.d){history.back();}else showView('grid');});addEventListener('popstate',()=>{if(LIB&&view==='detail'&&!(history.state&&history.state.d))showView('grid');});$('treeBtn').addEventListener('click',e=>{e.stopPropagation();$('app').classList.toggle('tree-open');});document.addEventListener('click',e=>{const a=$('app');if(a.classList.contains('tree-open')&&!e.target.closest('#tree'))a.classList.remove('tree-open');});}
 const lampHex=key=>{const l=(entry.lamps||[]).find(x=>x.key===key);return l?l.color:'#666';};
 function buildStates(){const box=$('states');box.innerHTML='';const has=entry.states&&entry.states.length;
   $('stateSec').style.display=has?'':'none';$('noState').style.display=has?'none':'';
@@ -161,14 +162,14 @@ const isTrackId=id=>Object.values(TRACK_IDS).includes(id)||Object.values(ROAD_ID
 function trimCache(keep){const ids=[...cache.keys()].filter(id=>id!==keep&&!isTrackId(id));while(ids.length>5){const id=ids.shift(),m=cache.get(id);if(m&&m!==sig){m.dispose();cache.delete(id);}}
   const order=[...cache.keys()].filter(id=>id!==keep);}
 /* ---------- loading / selecting ---------- */
-async function select(id,instant=false){const e=catalog.find(x=>x.id===id)||catalog[0];if(!e)return;const token=++loadToken;
+async function select(id,instant=false){const e=catalog.find(x=>x.id===id)||catalog[0];if(!e)return;const token=++loadToken;navId=e.id;
   $('spin').hidden=false;$('loading').style.display='none';
   try{let s=cache.get(e.id);if(!s||s.root.parent&&s!==sig&&false){s=await loadModel(`models/${e.file}`,e,{b64:V.b64});cache.set(e.id,s);}
     if(token!==loadToken)return;
     if(sig)scene.remove(sig.root);
     entry=e;sig=s;sig.glowK=env.glow;scene.add(sig.root);
     trackType=defaultTrack(e);roadType='none';onTrack=false;$('onTrack').checked=false;document.querySelectorAll('#roadSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k==='none'));$('roadSeg').classList.toggle('off',isRoadway(e));
-    const self=isTrack(e);document.querySelectorAll('#trackSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===trackType));$('trackSeg').classList.toggle('off',self);$('onTrackSw').classList.toggle('off',self);
+    const self=isTrack(e);document.querySelectorAll('#trackSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===trackType));$('trackSeg').classList.toggle('off',self||isRoadway(e));$('onTrackSw').classList.toggle('off',self);
     clock=0;mode=entry.cycle?'auto':'manual';buildStates();buildOptions();
     if(entry.states&&entry.states.length){if(mode==='manual')sig.setState(entry.states[0].id,true);else sig.setState(cycleAt(entry.cycle,0).s,true);}
     applyDisplay();await refreshTrack();
@@ -185,7 +186,8 @@ function visibleBox(root){const b=new THREE.Box3(),t=new THREE.Box3();root.updat
   root.traverse(o=>{if(!o.isMesh||!o.geometry)return;for(let q=o;q;q=q.parent)if(!q.visible)return;if(o.name.startsWith('lamp')&&!o.geometry.boundingBox)o.geometry.computeBoundingBox();
     if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();t.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);b.union(t);});
   return b.isEmpty()?new THREE.Box3().setFromObject(root):b;}
-function measure(){const b=visibleBox(sig.root);boxInfo={box:b,center:b.getCenter(new THREE.Vector3()),size:b.getSize(new THREE.Vector3())};}
+function measure(){const b=visibleBox(sig.root);for(const g of[trackGroup,roadGroup]){if(g&&g.children.length&&!(isTrack(entry)||isRoadway(entry))){const mid=g.children[Math.floor(g.children.length/2)];g.updateMatrixWorld(true);b.union(new THREE.Box3().setFromObject(mid));}}   // 軌道・道路を敷いたときは、中央の1区画も視野に入れる(画面外に置かれて変化が見えない問題)
+  boxInfo={box:b,center:b.getCenter(new THREE.Vector3()),size:b.getSize(new THREE.Vector3())};}
 function viewPose(name){const {center:c,size:s}=boxInfo;const tf=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
   const H=stage.clientHeight,Hv=Math.max(120,H-coverH()-54),k=H/Hv;   // 下のボタン列ぶんも避ける                    // シートに隠れない高さに収める
   const vFit=(s.y*.62)/tf*k*1.08,hFit=(Math.hypot(s.x,s.z)*.55)/(tf*camera.aspect);
@@ -213,13 +215,13 @@ canvas.addEventListener('wheel',()=>{tween=null;},{passive:true});
 const clay=new THREE.MeshStandardMaterial({color:0xc9cdd0,roughness:.85,metalness:0});
 function applyDisplay(){if(!sig)return;sig.root.traverse(o=>{if(!o.isMesh)return;if(!orig.has(o))orig.set(o,o.material);const m0=orig.get(o),isLamp=/^lamp[B]?_/.test(o.name);
   o.material=(disp==='clay'&&!isLamp)?clay:m0;for(const m of[].concat(o.material))m.wireframe=disp==='wire'&&!isLamp;});}
-function label(text){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#ffffffee';g.beginPath();g.roundRect(2,2,252,60,6);g.fill();g.strokeStyle='#0b4f9e';g.lineWidth=2;g.stroke();
-  g.fillStyle='#0b4f9e';g.font='700 32px "Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,34);
+function label(text){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#c6d3dfee';g.beginPath();g.roundRect(2,2,252,60,6);g.fill();g.strokeStyle='#0b4f9e';g.lineWidth=2;g.stroke();
+  g.fillStyle='#0b4f9e';g.font='700 30px "Noto Sans JP","Barlow Condensed",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,34);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.renderOrder=10;return s;}
 function buildDims(){clearDims();const b=visibleBox(sig.root),size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());
   dimGroup=new THREE.Group();const h=new THREE.Box3Helper(b,0x0b4f9e);h.material.depthTest=false;h.renderOrder=9;dimGroup.add(h);
   const u=Math.max(size.x,size.y,size.z)*.065;const mk=(t,x,y,z)=>{const s=label(t);s.scale.set(u*4,u,1);s.position.set(x,y,z);dimGroup.add(s);};
-  mk(`H ${size.y.toFixed(2)} m`,b.max.x+u*2.4,center.y+size.y*.18,b.max.z);mk(`W ${size.x.toFixed(2)} m`,center.x,b.min.y-u*.9,b.max.z+u*.4);mk(`D ${size.z.toFixed(2)} m`,b.max.x+u*2.4,b.min.y+size.y*.06-u*.2,center.z+size.z*.15);scene.add(dimGroup);}
+  mk(`高さ ${size.y.toFixed(2)} m`,b.max.x+u*2.4,center.y+size.y*.18,b.max.z);mk(`幅 ${size.x.toFixed(2)} m`,center.x,b.min.y-u*.9,b.max.z+u*.4);mk(`奥行 ${size.z.toFixed(2)} m`,b.max.x+u*2.4,b.min.y+size.y*.06-u*.2,center.z+size.z*.15);scene.add(dimGroup);}
 function clearDims(){if(dimGroup){scene.remove(dimGroup);dimGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose();}});dimGroup=null;}}
 
 /* ---------- controls wiring ---------- */
@@ -240,7 +242,8 @@ document.querySelectorAll('#roadSeg button').forEach(b=>b.addEventListener('clic
 $('onTrack').addEventListener('change',async e=>{onTrack=e.target.checked;await refreshTrack();flyTo('all');});
 $('speed').addEventListener('input',e=>{speed=+e.target.value;$('speedV').textContent=speed.toFixed(1)+'×';});
 const idx=()=>catalog.findIndex(e=>e.id===entry.id);
-const step=d=>select(catalog[(idx()+d+catalog.length)%catalog.length].id);
+let navId=null;
+const step=d=>{const base=navId?catalog.findIndex(e=>e.id===navId):idx();const n=catalog[(Math.max(0,base)+d+catalog.length)%catalog.length];navId=n.id;select(n.id);};   // 連打しても、読み込み完了を待たずに移動先を数える
 $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
 function setTab(t){if(LIB)$('ctl').dataset.tab=t;else $('app').dataset.tab=t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));}
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{setTab(b.dataset.t);if(sheetOn()&&SH<peekH()+40)setSheet(snaps()[1]);}));

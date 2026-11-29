@@ -39,10 +39,10 @@
  "size": [
   8.12,
   0.94,
-  0.26
+  0.21
  ],
  "dir": "road/barrier/jp-barrier-guardrail",
  "file": "road/barrier/jp-barrier-guardrail/model.glb",
  "thumb": "road/barrier/jp-barrier-guardrail/thumb.jpg",
- "bytes": 331972
+ "bytes": 286136
 }

@@ -31,11 +31,11 @@ export default {id:'jp-toll-lane',name:'料金所レーン(ETC・一般)',
     /* 島端の型 */
     for(const sx of[-1,1]){const x=sx*(hw+.5);
       const head=opt(root,'head','cushion');for(let i=0;i<6;i++){const z0=3+i*.22,z1=z0+.22,h0=.95-i*.15,h1=.95-(i+1)*.15;
-        add(head,prism([[z0,.22],[z1,.22],[z1,.22+Math.max(.1,h1)],[z0,.22+h0]],.9),redWhite(i),x,0,0);}
-      const fib=opt(root,'head','fiber');const sh=[[3,.22],[3,1.25],[3.35,1.2],[3.8,.7],[4.3,.35],[4.7,.22]];
+        add(head,prism([[z0,0],[z1,0],[z1,Math.max(.1,h1)],[z0,h0]],.9),redWhite(i),x,0,0);}
+      const fib=opt(root,'head','fiber');const sh=[[3,0],[3,1.25],[3.35,1.2],[3.8,.7],[4.3,.35],[4.7,0]];
       add(fib,prism(sh,.9),EXM.creamWhite,x,0,0);add(fib,prism([[3.05,.95],[3.07,1.0],[3.32,.95],[3.3,.9]],.92),RM.red,x,0,0);
-      const dr=opt(root,'head','drum');for(let k=0;k<3;k++){const z=3.5+k*.55;const d=add(dr,new THREE.CylinderGeometry(.27,.27,.8,28),RM.yellow,x+(k%2?.15:-.15)*0,.22+.4,z);
-        add(dr,new THREE.CylinderGeometry(.272,.272,.12,28),RM.black,x,.22+.55,z);add(dr,new THREE.CylinderGeometry(.272,.272,.12,28),RM.black,x,.22+.25,z);}}
+      const dr=opt(root,'head','drum');for(let k=0;k<3;k++){const z=3.5+k*.55;const d=add(dr,new THREE.CylinderGeometry(.27,.27,.8,28),RM.yellow,x,.4,z);
+        add(dr,new THREE.CylinderGeometry(.272,.272,.12,28),RM.black,x,.55,z);add(dr,new THREE.CylinderGeometry(.272,.272,.12,28),RM.black,x,.25,z);}}
     /* 屋根: レーン上空。表示板と信号はどちらの型でも同じ位置 */
     const fl=opt(root,'canopy','flat');
     for(const sx of[-1,1])add(fl,roundBox(.42,4.3,.5,.03,.01),EXM.pillar,sx*2.75,2.15,0);
@@ -61,6 +61,7 @@ export default {id:'jp-toll-lane',name:'料金所レーン(ETC・一般)',
     add(sp,roundBox(.58,1.12,.22,.03,.008),EXM.canopyDark,sx,2.3,1.8);lightPanel(L,'spd',sp,new THREE.PlaneGeometry(.5,1.0),'red',sx,2.3,1.92,speedTex());
     /* 地名板 */
     const nm=opt(root,'name','on');add(nm,roundBox(5.6,.8,.1,.02,.006),EXM.canopyDark,0,5.5,.72);
+    for(const sx of[-1,1])add(nm,new THREE.CylinderGeometry(.05,.05,.35,16),EXM.pillar,sx*1.5,5.0,.7);   // 地名板の脚(アーチ型の屋根でも、板が宙に浮かないように)
     add(nm,new THREE.PlaneGeometry(5.5,.72),new THREE.MeshStandardMaterial({map:nameTex('浜松いなさ北','Hamamatsu-Inasa-kita',1536,196),roughness:.4}),0,5.5,.775);
     /* 路面の青い標示 */
     const bl=opt(root,'blue','on');const bp=add(bl,new THREE.PlaneGeometry(3.1,5),new THREE.MeshStandardMaterial({map:blueZoneTex(),roughness:.8}),0,.004,6);bp.rotation.x=-Math.PI/2;
