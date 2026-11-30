@@ -1,5 +1,4 @@
-import {THREE,RM,add,canvasTex,opt,optChoice,heightToNormal}from '../../kit/road-parts.js';
-import {tex,cv}from '../../kit/index.js';
+import {THREE,RM,add,opt,optChoice,heightToNormal,tex,cv}from '../../kit/road-parts.js';
 // マンホール蓋(鋳鉄): 下水道などの点検口。表面は滑り止めの突起(立体)と、中央の文字・文様の円
 // ※ 模様は画像ではなく形状で作る(どの環境でも確実に見え、凹凸の陰影も出る)
 const R=.3;
