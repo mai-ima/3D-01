@@ -35,7 +35,7 @@
   "surface"
  ],
  "lamps": [],
- "tris": 6580,
+ "tris": 6816,
  "size": [
   0.74,
   0.07,
@@ -44,5 +44,5 @@
  "dir": "road/surface/jp-surface-manhole",
  "file": "road/surface/jp-surface-manhole/model.glb",
  "thumb": "road/surface/jp-surface-manhole/thumb.jpg",
- "bytes": 77824
+ "bytes": 118796
 }
