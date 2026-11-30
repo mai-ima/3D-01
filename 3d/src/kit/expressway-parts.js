@@ -1,5 +1,5 @@
 // 高速道路用の部品(料金所・案内標識・情報板・防護柵)。road-parts.js(と kit/index.js)だけに依存する
-import {THREE,RM,add,bar,polyShape,plateBody,plateFace,canvasTex,FONT,concreteMat,deg}from './road-parts.js';
+import {THREE,RM,add,bar,bolt,roundBox,polyShape,plateBody,plateFace,canvasTex,FONT,concreteMat,deg}from './road-parts.js';
 export * from './road-parts.js';
 
 /* ---------- 高速道路まわりの色(NEXCO・首都高の標準色に近い代表値) ---------- */
@@ -52,9 +52,24 @@ export const txt=(g,s,x,y,size,{align='left',maxW,weight=700}={})=>{g.textAlign=
 export function exitNumber(g,x,y,num,{etc=false}={}){g.save();g.fillStyle='#fff';g.fillRect(x,y,110,100);g.fillStyle=EXC.green;g.font=`700 70px ${FONT}`;g.textAlign='center';g.fillText(num,x+55,y+52);
   if(etc){g.fillStyle=EXC.purple;g.fillRect(x+120,y,190,100);g.fillStyle='#fff';g.font=`700 60px ${FONT}`;g.fillText('ETC',x+215,y+50);}g.restore();}
 /** 板(角丸)を1枚: 本体+面。parent の (x,y,z) に置く */
-export function signBoard(parent,wm,hm,map,x,y,z,r=.05){const sh=polyShape([[-wm/2,hm/2],[wm/2,hm/2],[wm/2,-hm/2],[-wm/2,-hm/2]],r);const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);plateBody(g,sh,.006);plateFace(g,sh,wm,hm,map,{t:.006});return g;}
+export function signBoard(parent,wm,hm,map,x,y,z,r=.05){const sh=polyShape([[-wm/2,hm/2],[wm/2,hm/2],[wm/2,-hm/2],[-wm/2,-hm/2]],r);const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);plateBody(g,sh,.006);plateFace(g,sh,wm,hm,map,{t:.006});
+  // 裏面の補強: 周囲の折り返し(フランジ)・縦のリブ・メーカー銘板(裏が無地の板に見えないように)
+  const zb=-.003,fl=RM.zincDull;add(g,new THREE.BoxGeometry(wm-2*r,.008,.04),fl,0,hm/2-.01,zb-.02);add(g,new THREE.BoxGeometry(wm-2*r,.008,.04),fl,0,-hm/2+.01,zb-.02);
+  add(g,new THREE.BoxGeometry(.008,hm-2*r,.04),fl,-wm/2+.01,0,zb-.02);add(g,new THREE.BoxGeometry(.008,hm-2*r,.04),fl,wm/2-.01,0,zb-.02);
+  const nr=Math.max(2,Math.round(wm/.9));for(let i=1;i<nr;i++)add(g,new THREE.BoxGeometry(.04,hm-.12,.03),fl,-wm/2+wm*i/nr,0,zb-.015);
+  add(g,new THREE.BoxGeometry(.12,.06,.004),RM.steel,wm/2-.2,-hm/2+.12,zb-.042);
+  return g;}
 /** トラス(上弦・下弦・斜材)。a→b の長さを n 区間 */
 export function truss(parent,a,b,h,n,r=.04,mat=RM.zinc){const dx=(b[0]-a[0]),L=Math.abs(dx),dir=Math.sign(dx)||1;
   for(const y of[a[1],a[1]+h])add(parent,new THREE.CylinderGeometry(r,r,L,12),mat,(a[0]+b[0])/2,y,a[2]).rotation.z=Math.PI/2;
   for(let i=0;i<n;i++){const x0=a[0]+dir*L*i/n,x1=a[0]+dir*L*(i+1)/n;const up=i%2===0;
-    bar(parent,[x0,up?a[1]:a[1]+h,a[2]],[x1,up?a[1]+h:a[1],a[2]],r*.6,mat);}}
+    bar(parent,[x0,up?a[1]:a[1]+h,a[2]],[x1,up?a[1]+h:a[1],a[2]],r*.6,mat);}
+  // 節点プレート(ガセット): 斜材と弦材の交点に、前後の面から板を当ててボルトで留める
+  for(let i=0;i<=n;i++){const x=a[0]+dir*L*i/n;for(const y of[a[1],a[1]+h])for(const sz of[-1,1]){add(parent,new THREE.BoxGeometry(.2,.2,.012),mat,x,y,a[2]+sz*(r+.009));if(i%2===0)bolt(parent,x,y,a[2]+sz*(r+.019),.012);}}}
+/** 柱脚: ベースプレート・アンカーボルト(二重ナット)・リブ(三角の補強板) */
+export function colBase(parent,x,z,r,mat=RM.zincDull){const pw=r*2+.34;add(parent,new THREE.BoxGeometry(pw,.05,pw),mat,x,.025,z);
+  for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4,rr=r+.13;const bx=x+Math.cos(a)*rr,bz=z+Math.sin(a)*rr;add(parent,new THREE.CylinderGeometry(.018,.018,.18,10),RM.steel,bx,.14,bz);add(parent,new THREE.CylinderGeometry(.03,.03,.025,6),RM.steel,bx,.075,bz);add(parent,new THREE.CylinderGeometry(.03,.03,.025,6),RM.steel,bx,.105,bz);}
+  for(let k=0;k<4;k++){const a=k*Math.PI/2;const sh=new THREE.Shape([[0,0],[.15,0],[0,.26]].map(([u,v])=>new THREE.Vector2(u,v)));const g=new THREE.ExtrudeGeometry(sh,{depth:.016,bevelEnabled:false});g.translate(0,0,-.008);const m=add(parent,g,mat,x+Math.cos(a)*(r+.01),.05,z+Math.sin(a)*(r+.01));m.rotation.y=-a;}}
+/** 点検用の梯子(柱の背面側に沿わせる) */
+export function ladder(parent,x,z,y0,y1,mat=RM.zinc){for(const sx of[-.22,.22])bar(parent,[x+sx,y0,z],[x+sx,y1,z],.014,mat);
+  for(let y=y0+.15;y<y1;y+=.3)bar(parent,[x-.22,y,z],[x+.22,y,z],.011,mat);}

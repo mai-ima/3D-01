@@ -114,14 +114,14 @@
   "sign"
  ],
  "lamps": [],
- "tris": 55706,
+ "tris": 72698,
  "size": [
-  13.6,
-  7.7,
-  0.68
+  13.77,
+  7.75,
+  0.86
  ],
  "dir": "expressway/sign/jp-exp-sign-gantry",
  "file": "expressway/sign/jp-exp-sign-gantry/model.glb",
  "thumb": "expressway/sign/jp-exp-sign-gantry/thumb.jpg",
- "bytes": 2428416
+ "bytes": 3066096
 }

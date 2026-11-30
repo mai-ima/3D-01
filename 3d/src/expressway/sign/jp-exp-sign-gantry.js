@@ -1,4 +1,4 @@
-import {THREE,EXC,RM,add,bar,bolt,roundBox,opt,optChoice,greenFace,canvasTex,FONT,txt,exitNumber,signBoard,truss,arrowPath,PX}from '../../kit/expressway-parts.js';
+import {THREE,EXC,RM,add,bar,bolt,roundBox,opt,optChoice,greenFace,canvasTex,FONT,txt,exitNumber,signBoard,truss,colBase,ladder,arrowPath,PX}from '../../kit/expressway-parts.js';
 // 高速道路の案内標識(門型・片持ち)。支持の形と、板の書き方(標識令の種類ごと: 出口の予告2km/1km/500m・出口(行動点)・国道番号つき・ETC専用つき・JCT・方面と車線・SA/PA・料金所・都市高速)を選べる。
 // 書き方の根拠: 標識令・国交省通知(白文字・緑地/出口番号は白地に緑字/ETC専用は紫地/国道番号は青地/方面別の部分は青地/ローマ字は和文の1/2の高さ)と、実物写真の見比べ
 const W=PX;
@@ -66,9 +66,9 @@ export default {id:'jp-exp-sign-gantry',name:'案内標識(門型・片持ち)',
     optChoice('board','板の書き方',keys.map(k=>[k,BOARDS[k].label]),'exit1')],
   build(){const root=new THREE.Group();const H=5.0;
     const gt=opt(root,'support','gantry'),ct=opt(root,'support','cantilever');
-    for(const x of[-6.5,6.5]){add(gt,new THREE.CylinderGeometry(.2,.216,7.6,28),RM.zinc,x,3.8,0);add(gt,new THREE.CylinderGeometry(.3,.3,.05,28),RM.zincDull,x,.025,0);}
+    for(const x of[-6.5,6.5]){add(gt,new THREE.CylinderGeometry(.2,.216,7.6,28),RM.zinc,x,3.8,0);colBase(gt,x,0,.216);ladder(gt,x,-.3,.5,6.6);}
     truss(gt,[-6.5,6.95,0],[6.5,6.95,0],.7,13,.05);
-    add(ct,new THREE.CylinderGeometry(.22,.26,7.6,28),RM.zinc,-5.2,3.8,0);add(ct,new THREE.CylinderGeometry(.34,.34,.05,28),RM.zincDull,-5.2,.025,0);truss(ct,[-5.2,6.95,0],[2.6,6.95,0],.7,8,.05);
+    add(ct,new THREE.CylinderGeometry(.22,.26,7.6,28),RM.zinc,-5.2,3.8,0);colBase(ct,-5.2,0,.26);ladder(ct,-5.2,-.34,.5,6.6);truss(ct,[-5.2,6.95,0],[2.6,6.95,0],.7,8,.05);
     for(const k of keys){const o=opt(root,'board',k);let y=H;const items=BOARDS[k].list();let maxw=0;
       // 先頭が追加の小さな板(ETC専用など)のときは、その下に主板を置く: 主板=最後の要素
       const main=items[items.length-1];signBoard(o,main.w,main.h,main.tex,0,y+main.h/2,.18);for(const yy of[y+.3,y+main.h-.3])bar(o,[-main.w/2-.1,yy,.1],[main.w/2+.1,yy,.1],.025);maxw=main.w;let top=y+main.h;
