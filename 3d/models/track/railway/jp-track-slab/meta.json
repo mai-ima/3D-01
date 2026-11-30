@@ -10,7 +10,7 @@
   "railway"
  ],
  "lamps": [],
- "tris": 23548,
+ "tris": 23472,
  "size": [
   3.4,
   0.7,
@@ -19,5 +19,5 @@
  "dir": "track/railway/jp-track-slab",
  "file": "track/railway/jp-track-slab/model.glb",
  "thumb": "track/railway/jp-track-slab/thumb.jpg",
- "bytes": 577280
+ "bytes": 575592
 }

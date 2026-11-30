@@ -52,12 +52,12 @@
  "lamps": [],
  "tris": 3528,
  "size": [
-  24.47,
+  24.44,
   1.55,
   20
  ],
  "dir": "roadway/arterial/jp-roadway-arterial",
  "file": "roadway/arterial/jp-roadway-arterial/model.glb",
  "thumb": "roadway/arterial/jp-roadway-arterial/thumb.jpg",
- "bytes": 271308
+ "bytes": 272120
 }

@@ -1,5 +1,6 @@
 {
  "id": "jp-exp-cushion-drum",
+ "boost": false,
  "name": "クッションドラム",
  "desc": "分岐部や島の先端に置く衝撃吸収施設。黄色の円柱に赤白の反射帯がある。1基、3基(逆V字)、6基(くさび形)の並べ方を選べる。",
  "dims": "φ0.6m×高さ 0.8m(1基あたり。国内の製品の代表値)",
@@ -39,14 +40,14 @@
   "barrier"
  ],
  "lamps": [],
- "tris": 84160,
+ "tris": 41600,
  "size": [
   1.99,
-  0.84,
+  0.85,
   1.87
  ],
  "dir": "expressway/barrier/jp-exp-cushion-drum",
  "file": "expressway/barrier/jp-exp-cushion-drum/model.glb",
  "thumb": "expressway/barrier/jp-exp-cushion-drum/thumb.jpg",
- "bytes": 113964
+ "bytes": 100256
 }

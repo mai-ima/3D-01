@@ -33,15 +33,20 @@ export function line(parent,x,w,kind,mat=PAINT.white){const y=.004;
 
 /* ---------- 路側・中央の工作物 ---------- */
 /** 縁石+側溝(歩車道境界ブロック。上面は舗装から15cm) */
+/** 箱のUVをメートル座標(面の向きに応じて x/y/z から)に直す。20mの長い面でテクスチャが引き伸ばされるのを防ぐ */
+export function metricUV(geo){const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
+  for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));
+    if(ax>=ay&&ax>=az)uv.setXY(i,p.getZ(i),p.getY(i));else if(ay>=az)uv.setXY(i,p.getX(i),p.getZ(i));else uv.setXY(i,p.getX(i),p.getY(i));}
+  uv.needsUpdate=true;return geo;}
 export function curb(parent,x,side=1){const g=new THREE.Group();g.position.x=x;parent.add(g);
-  add(g,new THREE.BoxGeometry(.18,.15,TILE-.02),conc,side*.09,.075-.0,0);add(g,new THREE.BoxGeometry(.3,.02,TILE-.02),conc,-side*.15,-.01,0);   // L型側溝の底
-  add(g,new THREE.BoxGeometry(.02,.15,TILE),conc,side*.0,.075,0);return g;}
+  add(g,metricUV(new THREE.BoxGeometry(.18,.15,TILE-.02)),conc,side*.09,.075-.0,0);add(g,metricUV(new THREE.BoxGeometry(.3,.02,TILE-.02)),conc,-side*.15,-.01,0);   // L型側溝の底
+  add(g,metricUV(new THREE.BoxGeometry(.02,.15,TILE)),conc,side*.0,.075,0);return g;}
 /** ガードレール(ビーム式 Gr: 波形ビーム+支柱φ114.3、4m間隔) */
 export function guardrail(parent,x,{h=.7,box=false}={}){const mz=RM.zinc;
   for(let z=-TILE/2+2;z<TILE/2;z+=4){add(parent,new THREE.CylinderGeometry(.057,.057,h+.35,16),mz,x,(h+.35)/2-.3,z);}
-  const wave=new THREE.Shape([[0,0],[.016,0],[.03,.06],[.06,.06],[.074,0],[.12,0],[.134,.06],[.164,.06],[.178,0],[.2,0],[.2,.008],[.18,.008],[.166,.068],[.132,.068],[.118,.008],[.076,.008],[.062,.068],[.028,.068],[.014,.008],[0,.008]].map(([a,b])=>new THREE.Vector2(a-.1,b*3.2)));
+  const wave=new THREE.Shape([[0,0],[.016,0],[.03,.06],[.06,.06],[.074,0],[.12,0],[.134,.06],[.164,.06],[.178,0],[.2,0],[.2,.008],[.18,.008],[.166,.068],[.132,.068],[.118,.008],[.076,.008],[.062,.068],[.028,.068],[.014,.008],[0,.008]].map(([a,b])=>new THREE.Vector2(b*1.1,(a-.1)*1.555)));   // 波形の断面: 縦=ビーム幅0.311m、横=波高約0.075m
   if(box)add(parent,new THREE.BoxGeometry(.06,.28,TILE-.05),mz,x+.06,h-.05,0);
-  else{const geo=new THREE.ExtrudeGeometry(wave,{depth:TILE-.05,bevelEnabled:false});geo.translate(0,0,-(TILE-.05)/2);const m=add(parent,geo,mz,x+.07,h-.1,0);m.rotation.z=0;}}
+  else{const geo=new THREE.ExtrudeGeometry(wave,{depth:TILE-.05,bevelEnabled:false});geo.translate(0,0,-(TILE-.05)/2);const m=add(parent,geo,mz,x+.062,h-.16,0);m.rotation.z=0;}}   // ビームは支柱の路側の面に付ける
 /** ワイヤロープ(支柱φ89.1・3m間隔・ロープn本) */
 export function wireRope(parent,x,n=3){const ys=n===3?[.55,.76,.97]:[.46,.62,.8,.98];
   for(let z=-TILE/2+1.5;z<TILE/2;z+=3)add(parent,new THREE.CylinderGeometry(.0446,.0446,1.1,14),RM.zinc,x,.55,z);

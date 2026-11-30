@@ -91,7 +91,7 @@ export const bar=(parent,a,b,r=.02,mat=RM.zinc)=>rod(parent,a,b,r,mat,24);
 
 /* ---------- 光る部品(街路灯・点滅灯) ---------- */
 /** 板状の発光面。GLB 規約どおり mesh=lamp_<key>、material=lens_<key> */
-export function lightPanel(lamps,key,parent,geo,color,x=0,y=0,z=0,map=null){const c=COL[color];const mat=lensMaterial(c.dark,c.e,map);mat.name='lens_'+key;mat.roughness=.3;if(map){mat.map=map;mat.color.set(0xffffff);}
+export function lightPanel(lamps,key,parent,geo,color,x=0,y=0,z=0,map=null){const c=COL[color];const mat=lensMaterial(c.dark,c.e,map);mat.name='lens_'+key;mat.roughness=.3;if(map){mat.map=map;mat.color.set(0xffffff);mat.clearcoat=0;mat.roughness=.6;}   // 平らな表示面は光沢の球面ではないので、鏡面の白い光点を出さない
   const lens=add(parent,geo,mat,x,y,z);lens.name='lamp_'+key;const L={g:lens,mat,glow:null,lens,v:0,t:0,color:c,key};allLamps.push(L);lamps[key]=L;return L;}
 
 export {THREE,MAT,COL,add,rod,bolt,roundBox,rrShape,cv,tex,noiseCanvas,opt,optToggle,optChoice};

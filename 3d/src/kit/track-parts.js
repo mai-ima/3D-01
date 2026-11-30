@@ -11,8 +11,8 @@ export const TM={
 function noiseTex(size,base,n,{rep=[1,1],jpeg=true,tone=230}={}){const c=cv(size,size),g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,size,size);
   for(let i=0;i<n;i++){const v=Math.random()*tone|0;g.fillStyle=`rgba(${v},${v},${v},${Math.random()*.5+.08})`;g.beginPath();g.arc(Math.random()*size,Math.random()*size,Math.random()*1.8+.4,0,7);g.fill();}
   const t=tex(c,{rep});if(jpeg)t.userData.mimeType='image/jpeg';return t;}
-export const concreteMat=()=>new THREE.MeshStandardMaterial({color:0xa3a29d,roughness:.93,map:noiseTex(256,'#b8b6b0',9000,{rep:[1,1]})});
-export const ballastMat=()=>new THREE.MeshStandardMaterial({color:0xb4b1ab,roughness:1,map:noiseTex(512,'#8f8c87',60000,{rep:[4,16],tone:255})});
+export const concreteMat=()=>new THREE.MeshStandardMaterial({color:0xa8a8a8,roughness:.93,map:noiseTex(256,'#bdbdbd',9000,{rep:[1,1]})});
+export const ballastMat=()=>new THREE.MeshStandardMaterial({color:0xaaaaaa,roughness:1,map:noiseTex(512,'#8c8c8c',60000,{rep:[4,16],tone:255})});
 
 /** レール断面(x=幅方向, y=高さ方向。y=0が底面) */
 export function railShape(h,headW,baseW,webT){const hw=headW/2,bw=baseW/2,wt=webT/2;

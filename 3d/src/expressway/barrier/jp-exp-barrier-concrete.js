@@ -19,7 +19,7 @@ export default {id:'jp-exp-barrier-concrete',name:'コンクリート壁(中央�
       const dark=new THREE.MeshStandardMaterial({color:0x1d1e20,roughness:.95});
       for(let i=0;i<3;i++){const z=(i-1)*3;const r=add(o,new THREE.CylinderGeometry(.045,.045,.012,28),RM.reflOrange,0,TOP[k]+.006,z);
         for(const dz of[-1.1,1.1])add(o,new THREE.CylinderGeometry(.03,.03,.014,20),dark,.0,TOP[k]+.002,z+dz);
-        if(i>0)add(o,new THREE.BoxGeometry(.5,.006,.014),dark,0,TOP[k]+.002,z-1.5);
+        if(i>0)add(o,new THREE.BoxGeometry(.16,.006,.014),dark,0,TOP[k]+.002,z-1.5);
         for(const sx of[-1,1])add(o,new THREE.BoxGeometry(.05,.05,.35),dark,sx*(P[k][1][0]+.0),.03,z);}
       const h=TOP[k];const gl=opt(o,'top','glare');for(let z=-4.2;z<=4.2;z+=.5){const p=add(gl,new THREE.BoxGeometry(.02,.7,.4),green,0,h+.35,z);p.rotation.y=.5;}
       add(gl,new THREE.BoxGeometry(.05,.05,9),RM.zinc,0,h+.04,0);
