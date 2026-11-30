@@ -194,7 +194,7 @@
    "lit": "#ff2a18"
   }
  ],
- "tris": 63758,
+ "tris": 63726,
  "size": [
   4.39,
   6.48,
@@ -203,5 +203,5 @@
  "dir": "signal/tram/jp-tram-with-vehicle",
  "file": "signal/tram/jp-tram-with-vehicle/model.glb",
  "thumb": "signal/tram/jp-tram-with-vehicle/thumb.jpg",
- "bytes": 857396
+ "bytes": 2485488
 }

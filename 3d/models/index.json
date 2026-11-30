@@ -4408,13 +4408,13 @@
    "tris": 33784,
    "size": [
     0.47,
-    4.88,
+    4.86,
     0.74
    ],
    "dir": "signal/rail/jp-rail-3",
    "file": "signal/rail/jp-rail-3/model.glb",
    "thumb": "signal/rail/jp-rail-3/thumb.jpg",
-   "bytes": 570900
+   "bytes": 1589476
   },
   {
    "id": "jp-rail-4",
@@ -4561,13 +4561,13 @@
    "tris": 41904,
    "size": [
     0.47,
-    5.15,
+    5.13,
     0.74
    ],
    "dir": "signal/rail/jp-rail-4",
    "file": "signal/rail/jp-rail-4/model.glb",
    "thumb": "signal/rail/jp-rail-4/thumb.jpg",
-   "bytes": 574924
+   "bytes": 1809372
   },
   {
    "id": "jp-rail-5",
@@ -4732,13 +4732,13 @@
    "tris": 50014,
    "size": [
     0.47,
-    5.42,
+    5.4,
     0.74
    ],
    "dir": "signal/rail/jp-rail-5",
    "file": "signal/rail/jp-rail-5/model.glb",
    "thumb": "signal/rail/jp-rail-5/thumb.jpg",
-   "bytes": 578044
+   "bytes": 2013692
   },
   {
    "id": "jp-rail-relay",
@@ -5002,16 +5002,16 @@
      "lit": "#ffa800"
     }
    ],
-   "tris": 28984,
+   "tris": 28952,
    "size": [
-    1.42,
+    1.48,
     5.49,
     0.54
    ],
    "dir": "signal/tram/jp-tram",
    "file": "signal/tram/jp-tram/model.glb",
    "thumb": "signal/tram/jp-tram/thumb.jpg",
-   "bytes": 381584
+   "bytes": 971108
   },
   {
    "id": "jp-tram-symbol",
@@ -5142,7 +5142,7 @@
    "dir": "signal/tram/jp-tram-symbol",
    "file": "signal/tram/jp-tram-symbol/model.glb",
    "thumb": "signal/tram/jp-tram-symbol/thumb.jpg",
-   "bytes": 287560
+   "bytes": 930660
   },
   {
    "id": "jp-tram-with-vehicle",
@@ -5340,7 +5340,7 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 63758,
+   "tris": 63726,
    "size": [
     4.39,
     6.48,
@@ -5349,7 +5349,7 @@
    "dir": "signal/tram/jp-tram-with-vehicle",
    "file": "signal/tram/jp-tram-with-vehicle/model.glb",
    "thumb": "signal/tram/jp-tram-with-vehicle/thumb.jpg",
-   "bytes": 857396
+   "bytes": 2485488
   },
   {
    "id": "jp-veh-arrow",

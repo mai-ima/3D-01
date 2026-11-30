@@ -127,14 +127,14 @@
    "lit": "#ffa800"
   }
  ],
- "tris": 28984,
+ "tris": 28952,
  "size": [
-  1.42,
+  1.48,
   5.49,
   0.54
  ],
  "dir": "signal/tram/jp-tram",
  "file": "signal/tram/jp-tram/model.glb",
  "thumb": "signal/tram/jp-tram/thumb.jpg",
- "bytes": 381584
+ "bytes": 971108
 }

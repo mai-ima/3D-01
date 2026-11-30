@@ -89,8 +89,8 @@ function railBody(keys,colors,{post=3.6,plate='2出'}={}){
   keys.forEach((k,i)=>reg(L,k,makeLamp(g,0,(n-1)/2*pitch-i*pitch,.172,R,colors[i],LED,{hood:.17,gap:1.1,hoodMat:HG})));   // 長めの庇(視認性のため)。灰色にして黒い背板から浮かせる
   rod(root,[0,post-.45,.09],[0,post-.45,.22],.03);rod(root,[0,post-.45,.09],[0,post-.45+.0,.0],.03);
   if(plate){const po=opt(root,'plate','on');const pm=new THREE.MeshStandardMaterial({map:plateTexture([plate],{bg:'#101010',fg:'#fff',w:200,h:260,size:92}),roughness:.5});
-    const py=cy+H/2+.25;add(po,roundBox(.26,.34,.02,.01,.004),MAT.black,0,py,.14);add(po,new THREE.PlaneGeometry(.24,.32),pm,0,py,.152);
-    for(const sx of[-.07,.07])rod(po,[sx,cy+H/2+.05,.14],[sx,py-.1,.14],.012,MAT.steel,8);}   // 札は上の2本の支えで背板に固定
+    const py=cy+H/2+.23;add(po,roundBox(.26,.34,.02,.01,.004),MAT.black,0,py,.14);add(po,new THREE.PlaneGeometry(.24,.32),pm,0,py,.152);
+    for(const sx of[-.07,.07])rod(po,[sx,cy+H/2,.14],[sx,py-.04,.14],.014,MAT.steel,8);}   // 札は背板の上に載せ、2本の支えで固定   // 札は上の2本の支えで背板に固定
   return {root,lamps:L,cy};}
 function stripePole(root,h,r){for(let i=0;i<Math.floor(h/.2);i++)add(root,new THREE.CylinderGeometry(r+.0015,r+.0015,.2,56,1,true),i%2?MAT.black:MAT.yel,0,.1+i*.2,0).scale.set(1.03,1,1.03);
   add(root,new THREE.CylinderGeometry(r*1.9,r*1.9,.03,56),MAT.galv,0,.015,0);add(root,new THREE.SphereGeometry(r*1.05,32,12,0,Math.PI*2,0,Math.PI/2),MAT.black,0,h,0);}
@@ -106,8 +106,8 @@ function addButton(parent,L,y,pr=.06){const bx=new THREE.Group();bx.position.set
   const btn=add(bx,new THREE.CylinderGeometry(.05,.054,.025,48),new THREE.MeshPhysicalMaterial({color:0xd62828,roughness:.25,clearcoat:1}),0,.012,.055);btn.rotation.x=Math.PI/2;
   reg(L,'wait',dotLamp(bx,0,-.108,.0445,.014,'red'));for(const yy of[.12,-.12])strap(parent,y+yy,pr-.004);return bx;}
 function tramHead(parent,L,{x=0,y=0,z=0,prefix=''}={}){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
-  housing(g,.46,.84,.16,.07,HG);hw(g,.46,.84,.16);reg(L,prefix+'stop',makeLamp(g,0,.22,.08,.15,'red',xTexture(),{hood:.3,gap:1.5}));
-  [['left',-.13],['straight',0],['right',.13]].forEach(([k,lx])=>reg(L,prefix+k,makeLamp(g,lx,-.22,.08,.062,'yellow',arrowTexture(k),{hood:.045,gap:1.9})));
+  housing(g,.62,.84,.16,.07,HG);hw(g,.62,.84,.16);reg(L,prefix+'stop',makeLamp(g,0,.22,.08,.15,'red',xTexture(),{hood:.3,gap:1.5}));
+  [['left',-.2],['straight',0],['right',.2]].forEach(([k,lx])=>reg(L,prefix+k,makeLamp(g,lx,-.22,.08,.055,'yellow',arrowTexture(k),{hood:.045,gap:1.9})));
   for(const sx of[-.14,.14])add(g,roundBox(.08,.05,.1,.015,.004),MAT.galv,sx,.445,0);return g;}
 export const OPT_LENS={id:"lens",label:"灯火方式",choices:[{id:"led",label:"LED式"},{id:"bulb",label:"電球式"}],default:"led"};
 export const OPT_LENS_BULB={...OPT_LENS,default:"bulb"};
