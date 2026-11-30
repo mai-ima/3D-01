@@ -1,4 +1,4 @@
-import {THREE,EXC,RM,EXM,add,bar,roundBox,lightPanel,opt,optChoice,canvasTex,FONT,truss}from '../../kit/expressway-parts.js';
+import {THREE,EXC,RM,EXM,add,bar,roundBox,lightPanel,opt,optChoice,canvasTex,FONT,truss,colBase,ladder,bolt}from '../../kit/expressway-parts.js';
 // 道路情報板(可変情報板)。NEXCO 3社の標準仕様書(施設機材仕様書集 令和元年7月)の値に基づく型式ごとの再現:
 //   LEDは10mmピッチ・1字=縦45×横39ドット(間隔48ドット)・文字は橙・赤・黄緑・緑・白など。名称部は緑地・白文字。点滅灯は黄1灯または赤2灯の交互点滅。
 const PITCH=.01;
@@ -58,12 +58,17 @@ export default {id:'jp-exp-vms',name:'道路情報板(可変情報板)',
     optChoice('support','支持の形',[['gantry','門型'],['cantilever','片持ち']],'gantry')],
   build(){const root=new THREE.Group(),L={};const y0=5.0;
     const gt=opt(root,'support','gantry'),ct=opt(root,'support','cantilever');
-    for(const x of[-7.2,7.2]){add(gt,new THREE.CylinderGeometry(.22,.24,7.6,28),RM.zinc,x,3.8,0);add(gt,new THREE.CylinderGeometry(.32,.32,.05,28),RM.zincDull,x,.025,0);}
+    for(const x of[-7.2,7.2]){add(gt,new THREE.CylinderGeometry(.22,.24,7.6,28),RM.zinc,x,3.8,0);colBase(gt,x,0,.24);ladder(gt,x,-.32,.5,6.8);}
     truss(gt,[-7.2,7.0,0],[7.2,7.0,0],.8,14,.055);
-    add(ct,new THREE.CylinderGeometry(.24,.28,7.6,28),RM.zinc,-6.4,3.8,0);add(ct,new THREE.CylinderGeometry(.36,.36,.05,28),RM.zincDull,-6.4,.025,0);truss(ct,[-6.4,7.0,0],[5.4,7.0,0],.8,10,.055);
+    add(ct,new THREE.CylinderGeometry(.24,.28,7.6,28),RM.zinc,-6.4,3.8,0);colBase(ct,-6.4,0,.28);ladder(ct,-6.4,-.36,.5,6.8);truss(ct,[-6.4,7.0,0],[5.4,7.0,0],.8,10,.055);
     for(const [sk,S] of Object.entries(KINDS)){const so=opt(root,'size',sk);const Wd=S.cols*PITCH,Hd=S.rows*PITCH;
       // 筐体(外形は仕様書の値)。表示面は筐体の下側、名称部は上側
       const hy=y0+S.H/2;add(so,roundBox(S.W,S.H,.3,.04,.01),EXM.canopyDark,0,hy,.15);
+      // 背面: 縦の補強リブ・点検扉(ボルト4本)・通風ルーバー・銘板(裏が無地の黒い箱に見えないように)
+      {const nr=Math.max(3,Math.round(S.W/1.3));for(let i=0;i<=nr;i++)add(so,new THREE.BoxGeometry(.06,S.H-.12,.05),RM.zincDull,-S.W/2+.15+(S.W-.3)*i/nr,hy,-.025);
+       const dx=S.W*.25;add(so,new THREE.BoxGeometry(.8,Math.min(1.1,S.H-.3),.03),RM.zincDull,dx,hy,-.065);for(const sx of[-.34,.34])for(const sy of[-.42,.42])if(Math.abs(sy)<(S.H-.3)/2)bolt(so,dx+sx,hy+sy,-.085,.015);
+       for(let k=0;k<5;k++)add(so,new THREE.BoxGeometry(.7,.025,.03),RM.zinc,-S.W*.25,hy-.3+k*.15,-.045);
+       add(so,new THREE.BoxGeometry(.18,.09,.006),RM.steel,-S.W/2+.45,hy-S.H/2+.2,-.058);}
       const dy=y0+.08+Hd/2+(S.plate?0:(S.H-.16-Hd)/2);
       for(const sx of[-.36,.36])bar(so,[sx*S.W,y0+S.H,.1],[sx*S.W,7.0,.1],.035);
       const ty=opt(so,'type','text');for(const [mk,M] of Object.entries(MSG)){const mo=opt(ty,'msg',mk);

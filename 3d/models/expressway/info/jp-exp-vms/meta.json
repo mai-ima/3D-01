@@ -538,14 +538,14 @@
    "lit": "#ffa800"
   }
  ],
- "tris": 23356,
+ "tris": 40984,
  "size": [
-  15.04,
+  15.22,
   7.9,
-  0.72
+  0.9
  ],
  "dir": "expressway/info/jp-exp-vms",
  "file": "expressway/info/jp-exp-vms/model.glb",
  "thumb": "expressway/info/jp-exp-vms/thumb.jpg",
- "bytes": 1205724
+ "bytes": 1315772
 }
