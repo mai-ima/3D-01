@@ -3490,16 +3490,16 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 45310,
+   "tris": 45334,
    "size": [
     1.6,
-    4.5,
+    4.51,
     0.56
    ],
    "dir": "signal/crossing/jp-crossing-alarm",
    "file": "signal/crossing/jp-crossing-alarm/model.glb",
    "thumb": "signal/crossing/jp-crossing-alarm/thumb.jpg",
-   "bytes": 458912
+   "bytes": 2028848
   },
   {
    "id": "jp-crossing-gate",
@@ -4404,16 +4404,16 @@
      "lit": "#ff2a18"
     }
    ],
-   "tris": 33720,
+   "tris": 33784,
    "size": [
     0.47,
-    4.91,
-    0.64
+    4.88,
+    0.74
    ],
    "dir": "signal/rail/jp-rail-3",
    "file": "signal/rail/jp-rail-3/model.glb",
    "thumb": "signal/rail/jp-rail-3/thumb.jpg",
-   "bytes": 569384
+   "bytes": 1589472
   },
   {
    "id": "jp-rail-4",
@@ -4557,16 +4557,16 @@
      "lit": "#00e6a2"
     }
    ],
-   "tris": 41840,
+   "tris": 41904,
    "size": [
     0.47,
-    5.18,
-    0.64
+    5.15,
+    0.74
    ],
    "dir": "signal/rail/jp-rail-4",
    "file": "signal/rail/jp-rail-4/model.glb",
    "thumb": "signal/rail/jp-rail-4/thumb.jpg",
-   "bytes": 573216
+   "bytes": 1809340
   },
   {
    "id": "jp-rail-5",
@@ -4728,16 +4728,16 @@
      "lit": "#00e6a2"
     }
    ],
-   "tris": 49950,
+   "tris": 50014,
    "size": [
     0.47,
-    5.45,
-    0.64
+    5.42,
+    0.74
    ],
    "dir": "signal/rail/jp-rail-5",
    "file": "signal/rail/jp-rail-5/model.glb",
    "thumb": "signal/rail/jp-rail-5/thumb.jpg",
-   "bytes": 576144
+   "bytes": 2013660
   },
   {
    "id": "jp-rail-relay",
@@ -4870,7 +4870,7 @@
    "dir": "signal/rail/jp-rail-relay",
    "file": "signal/rail/jp-rail-relay/model.glb",
    "thumb": "signal/rail/jp-rail-relay/thumb.jpg",
-   "bytes": 375224
+   "bytes": 2044884
   },
   {
    "id": "jp-tram",

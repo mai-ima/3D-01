@@ -21,7 +21,7 @@ export default {id:'jp-crossing-alarm',name:'踏切警報機(丸形警報灯・�
   cycle:[{s:'idle',d:6},{s:'alarm',d:3},{s:'alarmL',d:8}],
   options:[OPT_LENS,optToggle('lamps2','警報灯 2段(上段を追加)'),optToggle('dir','列車進行方向指示器','on'),optToggle('signs','標識(踏切注意・カメラ監視中)','on'),optToggle('horn','警報音ホーン','on'),optToggle('emergency','非常ボタン箱','on'),optToggle('sp','特殊信号発光機')],
   build(){const root=new THREE.Group(),L={};const H=3.9,r=.07;
-    for(let i=0;i<Math.floor(H/.22);i++)add(root,new THREE.CylinderGeometry(r+.0015,r+.0015,.22,56,1,true),i%2?MAT.yel:MAT.black,0,.11+i*.22,0);       // 黄黒の縞(下から黒)
+    {const nS=Math.ceil(H/.22),sh=H/nS;for(let i=0;i<nS;i++)add(root,new THREE.CylinderGeometry(r+.0015,r+.0015,sh,56,1,true),i%2?MAT.yel:MAT.black,0,sh/2+i*sh,0);}   // 縞は柱の全長に等分(キャップとの隙間を作らない)       // 黄黒の縞(下から黒)
     add(root,new THREE.CylinderGeometry(r*1.9,r*1.9,.03,56),MAT.galv,0,.015,0);add(root,new THREE.CylinderGeometry(r*1.12,r*1.12,.14,40),MAT.black,0,H+.07,0);add(root,new THREE.CylinderGeometry(r*1.12,r*1.12,.015,40),MAT.steel,0,H,0);   // 黒い円筒キャップ
     xBoard(root,3.42);   // 警報灯のひさし(上端2.88m)に×字の下端が掛からない高さ
     roundLamp(root,L,'l1',-.52,2.62);roundLamp(root,L,'l2',.52,2.62);
@@ -31,7 +31,8 @@ export default {id:'jp-crossing-alarm',name:'踏切警報機(丸形警報灯・�
     reg(L,'dirR',planeLamp(bx,0,.12,.082,.4,.15,'red',longArrow('right')));reg(L,'dirL',planeLamp(bx,0,-.12,.082,.4,.15,'red',longArrow('left')));rod(dg,[0,1.62,.02],[0,1.62,.11],.03,MAT.black);
     const sg=opt(root,'signs','on');add(sg,new THREE.BoxGeometry(.54,.28,.012),MAT.black,0,1.2,.1);add(sg,new THREE.PlaneGeometry(.52,.26),sign('踏切注意'),0,1.2,.107);
     add(sg,new THREE.BoxGeometry(.54,.16,.012),MAT.black,0,.95,.1);add(sg,new THREE.PlaneGeometry(.52,.14),sign('カメラ監視中',{bg:'#f4f4f0',fg:'#b3161b',w:.52,h:.14,font:62}),0,.95,.107);
-    const hn=opt(root,'horn','on');const hh=new THREE.Group();hh.position.set(0,3.78,.0);hn.add(hh);const cone=add(hh,new THREE.CylinderGeometry(.14,.04,.22,32),MAT.white);cone.rotation.x=Math.PI/2;cone.position.z=.08;add(hh,new THREE.CylinderGeometry(.05,.05,.12,20),MAT.galv,0,0,-.04).rotation.x=Math.PI/2;
+    const hn=opt(root,'horn','on');const hh=new THREE.Group();hh.position.set(0,3.78,.0);hn.add(hh);const cone=add(hh,new THREE.CylinderGeometry(.14,.04,.22,40,1,true),new THREE.MeshStandardMaterial({color:0xeeeeea,roughness:.5,side:THREE.DoubleSide}),0,0,.08);cone.rotation.x=Math.PI/2;
+    {const mouth=add(hh,new THREE.CircleGeometry(.125,40),MAT.black,0,0,.17);}   // ホーンの開口(奥は暗い)add(hh,new THREE.CylinderGeometry(.05,.05,.12,20),MAT.galv,0,0,-.04).rotation.x=Math.PI/2;
     const em=opt(root,'emergency','on');const eb=new THREE.Group();eb.position.set(0,.62,.15);em.add(eb);add(eb,roundBox(.26,.36,.14,.02,.005),new THREE.MeshStandardMaterial({color:0xd9d2bd,roughness:.6}));
     reg(L,'em',dotLamp(eb,0,-.08,.072,.04,'red'));add(eb,new THREE.PlaneGeometry(.2,.12),sign('非常ボタン',{bg:'#f4f4f0',fg:'#b3161b',w:.2,h:.12,font:56}),0,.09,.072);
     const spo=opt(root,'sp','on');add(spo,roundBox(.22,.14,.22,.03,.006),MAT.black,0,H+.34,0);reg(L,'sp',cylLamp(spo,0,H+.51,0,.07,.13,'red'));add(spo,new THREE.CylinderGeometry(.09,.09,.02,32),MAT.black,0,H+.595,0);

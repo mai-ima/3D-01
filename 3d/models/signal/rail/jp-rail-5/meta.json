@@ -158,14 +158,14 @@
    "lit": "#00e6a2"
   }
  ],
- "tris": 49950,
+ "tris": 50014,
  "size": [
   0.47,
-  5.45,
-  0.64
+  5.42,
+  0.74
  ],
  "dir": "signal/rail/jp-rail-5",
  "file": "signal/rail/jp-rail-5/model.glb",
  "thumb": "signal/rail/jp-rail-5/thumb.jpg",
- "bytes": 576144
+ "bytes": 2013684
 }
